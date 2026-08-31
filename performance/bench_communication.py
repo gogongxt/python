@@ -379,7 +379,16 @@ class CommBenchmark:
             for op_name, bench_fn in op_registry:
                 # Barrier before each op to prevent cross-op timing contamination
                 dist.barrier()
-                r = bench_fn(count, dtype, num_warmup, num_iters)
+                try:
+                    r = bench_fn(count, dtype, num_warmup, num_iters)
+                except Exception as e:
+                    # A backend may not implement every collective (e.g. all_to_all on
+                    # hccl). Skip it instead of killing the whole sweep — the failure
+                    # is assumed deterministic across ranks, so the barrier above/below
+                    # keeps the survivors in sync.
+                    log(f"{op_name:15s} | {'-':>12s} | {'-':>10s} | "
+                        f"FAILED: {type(e).__name__}: {str(e)[:45]}")
+                    continue
                 results[op_name].append(r)
                 log(
                     f"{r.op_name:15s} | {r.data_size_bytes / 1024**2:12.2f} | "
