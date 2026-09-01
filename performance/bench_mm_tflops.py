@@ -13,10 +13,10 @@ which one wins is torch/driver/machine specific and has flipped between machines
 so it is measured per run instead of hard-coded. The operator column reports who
 won:
 
-  * bf16 / fp16 -> torch.matmul | cublasLt 16BF/16F   (separate tests: each dtype
-                   picks its own kernels)
   * fp32        -> torch.matmul | cublasLt 32F (classic fp32 on CUDA cores)
   * tf32        -> torch.matmul(allow_tf32) | cublasLt 32F_FAST_TF32 (fp32 operands
+  * bf16 / fp16 -> torch.matmul | cublasLt 16BF/16F   (separate tests: each dtype
+                   picks its own kernels)
                    rounded to a 10-bit mantissa on tensor cores; Ampere+, CUDA only)
   * fp8 e4m3    -> torch._scaled_mm(use_fast_accum=True) | cublasLt E4M3 fast-accum
                    (fp16 accumulate = the spec-sheet mode)
@@ -638,10 +638,10 @@ def case_mxfp4():
 
 # One self-contained benchmark per dtype/format.
 CASES = {
-    "bf16": case_bf16,
-    "fp16": case_fp16,
     "fp32": case_fp32,
     "tf32": case_tf32,
+    "bf16": case_bf16,
+    "fp16": case_fp16,
     "fp8": case_fp8,
     "int8": case_int8,
     "nvfp4": case_nvfp4,
