@@ -13,6 +13,11 @@ which one wins is torch/driver/machine specific and has flipped between machines
 so it is measured per run instead of hard-coded. The operator column reports who
 won:
 
+  * fp64        -> torch.matmul | cublasLt 64F (double GEMM; the fp64 tensor-core
+                   path exists only on datacenter dies — GA100/GH100; consumer
+                   silicon falls back to the scarce fp64 CUDA-core units. The
+                   largest sweep shape is skipped: a 32768x8192x8192 DGEMM at
+                   1/64-rate fp64 would run for hours)
   * fp32        -> torch.matmul | cublasLt 32F (classic fp32 on CUDA cores)
   * tf32        -> torch.matmul(allow_tf32) | cublasLt 32F_FAST_TF32 (fp32 operands
   * bf16 / fp16 -> torch.matmul | cublasLt 16BF/16F   (separate tests: each dtype
@@ -77,6 +82,11 @@ SHAPES = [
     (32768, 8192, 8192),
 ]
 
+# per-dtype shape overrides: fp64 drops the 32768-deep shape (see docstring)
+DTYPE_SHAPES = {
+    "fp64": SHAPES[:3],
+}
+
 
 def time_shape(fn, M, N, K, warmup, iters):
     api = devapi()
@@ -118,7 +128,7 @@ def time_shape(fn, M, N, K, warmup, iters):
 # =========================================================================================
 
 # mode ids shared between python and the extension
-_LT_BF16, _LT_FP16, _LT_FP32, _LT_TF32, _LT_FP8, _LT_INT8, _LT_NVFP4, _LT_MXFP4 = range(8)
+(_LT_BF16, _LT_FP16, _LT_FP32, _LT_TF32, _LT_FP8, _LT_INT8, _LT_NVFP4, _LT_MXFP4, _LT_FP64) = range(9)
 
 _LT_SRC = r"""
 #include <torch/extension.h>
@@ -153,6 +163,7 @@ void run_best(int64_t mode, torch::Tensor a, torch::Tensor b, torch::Tensor c,
   cublasComputeType_t comp;
   int scale_kind;
   float f1 = 1.0f, f0 = 0.0f;
+  double d1 = 1.0, d0 = 0.0;
   int32_t i1 = 1, i0 = 0;
   const void *alpha, *beta;
   switch (mode) {
@@ -172,6 +183,8 @@ void run_best(int64_t mode, torch::Tensor a, torch::Tensor b, torch::Tensor c,
             scale_kind = 2; alpha = &f1; beta = &f0; break;
     case 7: abt = CUDA_R_4F_E2M1; cdt = CUDA_R_16BF; comp = CUBLAS_COMPUTE_32F;
             scale_kind = 3; alpha = &f1; beta = &f0; break;
+    case 8: abt = CUDA_R_64F;    cdt = CUDA_R_64F;  comp = CUBLAS_COMPUTE_64F;
+            scale_kind = 0; alpha = &d1; beta = &d0; break;
     default: TORCH_CHECK(false, "bad mode");
   }
 
@@ -426,16 +439,19 @@ def _lt_gate(mode):
             else:
                 a32 = torch.randn(M, K, device=DEV, dtype=torch.float32)
                 b32 = torch.randn(N, K, device=DEV, dtype=torch.float32)
-                if mode in (_LT_BF16, _LT_FP16, _LT_FP32, _LT_TF32):
+                if mode in (_LT_BF16, _LT_FP16, _LT_FP32, _LT_TF32, _LT_FP64):
                     dt = {_LT_BF16: torch.bfloat16, _LT_FP16: torch.float16,
-                          _LT_FP32: torch.float32, _LT_TF32: torch.float32}[mode]
+                          _LT_FP32: torch.float32, _LT_TF32: torch.float32,
+                          _LT_FP64: torch.float64}[mode]
                     a, b = a32.to(dt), b32.to(dt)
                     c = torch.zeros(M, N, device=DEV, dtype=dt)
                     ext.run_best(mode, a, b, c, nosf, nosf, ws1, ws2)
                     # plain fp32 differs from the reference only by reduction order;
+                    # fp64 only by reduction order at a far tighter bound;
                     # tf32 shares the reduced-mantissa 0.02 tolerance with bf16/fp16
-                    ok = _rel_err(c, a.float() @ b.float().t()) < (1e-3 if mode == _LT_FP32
-                                                                   else 0.02)
+                    ok = _rel_err(c, a.float() @ b.float().t()) < (
+                        1e-9 if mode == _LT_FP64 else
+                        1e-3 if mode == _LT_FP32 else 0.02)
                 elif mode == _LT_FP8:
                     a, b = a32.to(torch.float8_e4m3fn), b32.to(torch.float8_e4m3fn)
                     s = torch.ones(1, device=DEV, dtype=torch.float32)
@@ -488,6 +504,10 @@ def case_bf16():
 
 def case_fp16():
     return _case_matmul(torch.float16, _LT_FP16, "fp16")
+
+
+def case_fp64():
+    return _case_matmul(torch.float64, _LT_FP64, "fp64")
 
 
 def case_fp32():
@@ -638,6 +658,7 @@ def case_mxfp4():
 
 # One self-contained benchmark per dtype/format.
 CASES = {
+    "fp64": case_fp64,
     "fp32": case_fp32,
     "tf32": case_tf32,
     "bf16": case_bf16,
@@ -702,7 +723,7 @@ def main():
             continue
         best_tf, best_shape, best_label = -1.0, None, None
         last_err = None
-        for M, N, K in SHAPES:
+        for M, N, K in DTYPE_SHAPES.get(dtype, SHAPES):
             cands = None
             try:
                 cands = prepare(M, N, K)
