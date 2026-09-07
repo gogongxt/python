@@ -50,10 +50,10 @@ for any mode whose gate fails, the script silently degrades to torch-only.
 TFLOPS = 2*M*N*K / time  (dense, no sparsity).
 
 Usage:
-    CUDA_VISIBLE_DEVICES=0 python bench_mm_tflops.py
-    ASCEND_RT_VISIBLE_DEVICES=0 python bench_mm_tflops.py              # Ascend NPU
-    python bench_mm_tflops.py --dtype bf16,int8 --iters 20
-    python bench_mm_tflops.py --backends torch                         # torch only
+    CUDA_VISIBLE_DEVICES=0 python bench_tflops.py
+    ASCEND_RT_VISIBLE_DEVICES=0 python bench_tflops.py              # Ascend NPU
+    python bench_tflops.py --dtype bf16,int8 --iters 20
+    python bench_tflops.py --backends torch                         # torch only
 """
 
 import argparse
