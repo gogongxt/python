@@ -72,8 +72,7 @@ except ImportError:
 
 DEV = "npu" if _NPU else "cuda"
 
-# Backend policy: "auto" times both the torch operator and the swept direct cublasLt
-# call (needs nvcc+ninja) and keeps the best; "torch" times the torch operator only.
+# "auto" = time torch AND a swept cublasLt call, keep best; "torch" = torch only.
 _BACKENDS = "auto"
 
 
@@ -135,6 +134,10 @@ def time_shape(fn, M, N, K, warmup, iters):
 
 # mode ids shared between python and the extension
 (_LT_BF16, _LT_FP16, _LT_FP32, _LT_TF32, _LT_FP8, _LT_INT8, _LT_NVFP4, _LT_MXFP4, _LT_FP64) = range(9)
+
+# those modes whose operands are just a plain torch dtype — drives the gate below
+_LT_DTYPES = {_LT_BF16: torch.bfloat16, _LT_FP16: torch.float16, _LT_FP32: torch.float32,
+              _LT_TF32: torch.float32, _LT_FP64: torch.float64}
 
 _LT_SRC = r"""
 #include <torch/extension.h>
@@ -517,10 +520,8 @@ def _lt_gate(mode):
             else:
                 a32 = torch.randn(M, K, device=DEV, dtype=torch.float32)
                 b32 = torch.randn(N, K, device=DEV, dtype=torch.float32)
-                if mode in (_LT_BF16, _LT_FP16, _LT_FP32, _LT_TF32, _LT_FP64):
-                    dt = {_LT_BF16: torch.bfloat16, _LT_FP16: torch.float16,
-                          _LT_FP32: torch.float32, _LT_TF32: torch.float32,
-                          _LT_FP64: torch.float64}[mode]
+                if mode in _LT_DTYPES:
+                    dt = _LT_DTYPES[mode]
                     a, b = a32.to(dt), b32.to(dt)
                     c = torch.zeros(M, N, device=DEV, dtype=dt)
                     ext.run_best(mode, a, b, c, nosf, nosf, ws1, ws2)
@@ -552,7 +553,7 @@ def _fp4_hw():
     return not _NPU and torch.cuda.get_device_capability(0)[0] >= 10
 
 
-# --- bf16 / fp16 dense GEMM — separate tests: each dtype picks its own kernels ---------------
+# --- dense-GEMM case factory: torch matmul vs swept cublasLt -------------------------------
 def _case_matmul(dt, mode, name):
     if _NPU:
         def prepare(M, N, K):
