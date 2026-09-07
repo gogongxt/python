@@ -20,11 +20,11 @@ won:
                    tensor cores on datacenter dies, so this row is a microkernel;
                    torch.matmul joins on consumer dies, where its DGEMM already
                    runs on the CUDA cores)
-  * fp32        -> torch.matmul | cublasLt 32F (classic fp32 on CUDA cores)
+  * fp32_cc     -> torch.matmul | cublasLt 32F (classic fp32 on CUDA cores)
   * tf32        -> torch.matmul(allow_tf32) | cublasLt 32F_FAST_TF32 (fp32 operands
+                   rounded to a 10-bit mantissa on tensor cores; Ampere+, CUDA only)
   * bf16 / fp16 -> torch.matmul | cublasLt 16BF/16F   (separate tests: each dtype
                    picks its own kernels)
-                   rounded to a 10-bit mantissa on tensor cores; Ampere+, CUDA only)
   * fp8 e4m3    -> torch._scaled_mm(use_fast_accum=True) | cublasLt E4M3 fast-accum
                    (fp16 accumulate = the spec-sheet mode)
   * int8        -> torch._int_mm | cublasLt 8I/32I (int32 accumulate; figure is
@@ -37,6 +37,10 @@ won:
                    (Hopper has no FP4 cores; on SM120 torch gates its recipe to
                    B200/B300 and raw cuBLASLt returns NOT_SUPPORTED for VEC32_UE8M0).
                    The cublasLt mode stays wired so a B200/B300 lights it up alone.
+
+Row naming: bare format name = the tensor-core row; _cc suffix = the CUDA-core
+row. fp64 is the only format that has both; fp32 has no tensor core (the
+tensor-core fp32 mode is tf32), hence fp32_cc.
 
 The direct cublasLt path needs nvcc + ninja (one tiny extension shared by all
 dtypes, no CUTLASS; per-mode one-shot correctness gates). Without a compiler, or
@@ -548,7 +552,7 @@ def _fp4_hw():
     return not _NPU and torch.cuda.get_device_capability(0)[0] >= 10
 
 
-# --- bf16 / fp16 / fp32 dense GEMM — separate tests: each dtype picks its own kernels ---------
+# --- bf16 / fp16 dense GEMM — separate tests: each dtype picks its own kernels ---------------
 def _case_matmul(dt, mode, name):
     if _NPU:
         def prepare(M, N, K):
@@ -607,8 +611,9 @@ def case_fp64_cc():
     return op, prepare, None
 
 
-def case_fp32():
-    return _case_matmul(torch.float32, _LT_FP32, "fp32")
+# --- fp32_cc: classic fp32 GEMM — CUDA cores only (the tensor-core fp32 mode is tf32)
+def case_fp32_cc():
+    return _case_matmul(torch.float32, _LT_FP32, "fp32_cc")
 
 
 # --- tf32 GEMM (fp32 operands on tensor cores, 10-bit mantissa) — Ampere+ CUDA only ----------
@@ -629,8 +634,8 @@ def case_tf32():
             cands.append((fn, "cublasLt tf32(swept)"))
 
         def torch_tf32():
-            # one GEMM under allow_tf32, restoring after — per call, so the fp32 case
-            # (and anything else matmul-ing in this process) is never polluted
+            # one GEMM under allow_tf32, restoring after — per call, so the
+            # fp32_cc case (and anything else matmul-ing in this process) stays clean
             prev = torch.backends.cuda.matmul.allow_tf32
             torch.backends.cuda.matmul.allow_tf32 = True
             try:
@@ -757,7 +762,7 @@ def case_mxfp4():
 CASES = {
     "fp64": case_fp64,
     "fp64_cc": case_fp64_cc,
-    "fp32": case_fp32,
+    "fp32_cc": case_fp32_cc,
     "tf32": case_tf32,
     "bf16": case_bf16,
     "fp16": case_fp16,
