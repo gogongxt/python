@@ -13,11 +13,13 @@ which one wins is torch/driver/machine specific and has flipped between machines
 so it is measured per run instead of hard-coded. The operator column reports who
 won:
 
-  * fp64        -> torch.matmul | cublasLt 64F (double GEMM; the fp64 tensor-core
-                   path exists only on datacenter dies — GA100/GH100; consumer
-                   silicon falls back to the scarce fp64 CUDA-core units. The
-                   largest sweep shape is skipped: a 32768x8192x8192 DGEMM at
-                   1/64-rate fp64 would run for hours)
+  * fp64        -> torch.matmul | cublasLt 64F (fp64 tensor cores, datacenter dies
+                   only — consumer silicon has none, see fp64_cc)
+  * fp64_cc     -> fma64 (register FMA chains on the fp64 CUDA-core units — the
+                   spec-sheet "FP64" figure. No library DGEMM stays off the fp64
+                   tensor cores on datacenter dies, so this row is a microkernel;
+                   torch.matmul joins on consumer dies, where its DGEMM already
+                   runs on the CUDA cores)
   * fp32        -> torch.matmul | cublasLt 32F (classic fp32 on CUDA cores)
   * tf32        -> torch.matmul(allow_tf32) | cublasLt 32F_FAST_TF32 (fp32 operands
   * bf16 / fp16 -> torch.matmul | cublasLt 16BF/16F   (separate tests: each dtype
@@ -52,6 +54,7 @@ Usage:
 
 import argparse
 import shutil
+import sys
 import textwrap
 
 import torch
@@ -82,10 +85,9 @@ SHAPES = [
     (32768, 8192, 8192),
 ]
 
-# per-dtype shape overrides: fp64 drops the 32768-deep shape (see docstring)
-DTYPE_SHAPES = {
-    "fp64": SHAPES[:3],
-}
+# both fp64 rows sweep smaller shapes: the big squares run minutes at 1/64-rate fp64
+_FP64_SHAPES = [(2048, 2048, 2048), (4096, 4096, 4096), (8192, 2048, 8192)]
+DTYPE_SHAPES = {"fp64": _FP64_SHAPES, "fp64_cc": _FP64_SHAPES}
 
 
 def time_shape(fn, M, N, K, warmup, iters):
@@ -189,7 +191,10 @@ void run_best(int64_t mode, torch::Tensor a, torch::Tensor b, torch::Tensor c,
   }
 
   cublasLtMatmulDesc_t op;
-  CK(cublasLtMatmulDescCreate(&op, comp, comp == CUBLAS_COMPUTE_32I ? CUDA_R_32I : CUDA_R_32F));
+  // scaleType must match the compute type (32I takes int32 alpha, 64F double alpha)
+  CK(cublasLtMatmulDescCreate(&op, comp, comp == CUBLAS_COMPUTE_32I ? CUDA_R_32I
+                              : comp == CUBLAS_COMPUTE_64F ? CUDA_R_64F
+                              : CUDA_R_32F));
   cublasOperation_t tA = CUBLAS_OP_T, tB = CUBLAS_OP_N;
   CK(cublasLtMatmulDescSetAttribute(op, CUBLASLT_MATMUL_DESC_TRANSA, &tA, sizeof(tA)));
   CK(cublasLtMatmulDescSetAttribute(op, CUBLASLT_MATMUL_DESC_TRANSB, &tB, sizeof(tB)));
@@ -312,6 +317,33 @@ void run_best(int64_t mode, torch::Tensor a, torch::Tensor b, torch::Tensor c,
   cublasLtMatrixLayoutDestroy(lc);
   cublasLtMatmulDescDestroy(op);
 }
+
+// fma64: register-chained fp64 FMA — the fp64_cc instrument. Plain fma() cannot
+// reach the fp64 tensor cores, and on datacenter dies every library DGEMM rides
+// them, so no library GEMM can produce this number. Matches the spec-sheet "FP64"
+// definition (an FMA rate): ~98% of it on H200, where a hand-written SIMT DGEMM
+// only reached ~35%.
+__global__ void fma64_kernel(double* __restrict__ out, double a, double b, int iters) {
+  double x[8];
+#pragma unroll
+  for (int i = 0; i < 8; i++)
+    x[i] = (threadIdx.x + blockIdx.x * 128.0) * 1e-9 + i * 0.125;
+  for (int it = 0; it < iters; it++) {
+#pragma unroll
+    for (int i = 0; i < 8; i++) x[i] = fma(x[i], a, b);  // 8 chains hide FMA latency
+  }
+  double s = 0;
+#pragma unroll
+  for (int i = 0; i < 8; i++) s += x[i];
+  out[blockIdx.x * blockDim.x + threadIdx.x] = s;
+}
+
+void fma64(torch::Tensor out, double a, double b, int64_t iters) {
+  TORCH_CHECK(out.numel() % 256 == 0, "out numel must be a multiple of 256");
+  fma64_kernel<<<(int)(out.numel() / 256), 256, 0,
+                 at::cuda::getCurrentCUDAStream().stream()>>>(
+      out.data_ptr<double>(), a, b, (int)iters);
+}
 """
 
 _lt_ext = []  # cached: [ext] once built, [None] after a failed try, [] while untried
@@ -332,9 +364,10 @@ def _lt_build():
             name="bench_gemm_cublaslt",
             cpp_sources=["void run_best(int64_t mode, torch::Tensor a, torch::Tensor b,"
                          " torch::Tensor c, torch::Tensor sa, torch::Tensor sb,"
-                         " torch::Tensor ws_small, torch::Tensor ws_big);"],
+                         " torch::Tensor ws_small, torch::Tensor ws_big);\n"
+                         "void fma64(torch::Tensor out, double a, double b, int64_t iters);"],
             cuda_sources=[_LT_SRC],
-            functions=["run_best"],
+            functions=["run_best", "fma64"],
             extra_ldflags=["-lcublasLt"],
             verbose=False,
         )
@@ -376,6 +409,45 @@ def _lt_fn(mode, a, b, c, sa=None, sb=None):
     return lambda: ext.run_best(mode, a, b, c, sa, sb, ws1, ws2)
 
 
+# --- fp64_cc instrument: register-FMA chains on the fp64 CUDA-core units --------------------
+
+_fma_gate = None  # None untried, then bool
+
+
+def _fma_cands(M, N, K):
+    """fma64 candidates sized to this shape's flop count, so the standard
+    2*M*N*K/time formula stays valid for the row."""
+    global _fma_gate
+    if _NPU:
+        return []
+    if _fma_gate is None:
+        try:
+            ext = _lt_build()
+            out = torch.zeros(256, device=DEV, dtype=torch.float64)
+            ext.fma64(out, 1.0 + 1e-7, 1e-9, 64)
+            _fma_gate = bool(torch.isfinite(out).all() and out.abs().max() > 0)
+        except Exception as e:
+            print(f"[fma64] unavailable ({type(e).__name__}: {str(e)[:100]})",
+                  file=sys.stderr)
+            _fma_gate = False
+    if not _fma_gate:
+        return []
+    ext = _lt_build()
+    out = torch.empty(devapi().get_device_properties(0).multi_processor_count * 2048,
+                      device=DEV, dtype=torch.float64)
+    iters = max(1, round(2.0 * M * N * K / (out.numel() * 16)))
+    return [(lambda: ext.fma64(out, 1.0 + 1e-7, 1e-9, iters), "fma64 reg-chains")]
+
+
+def _fp64_tc_hw():
+    """fp64 tensor cores exist only on datacenter dies (GA100 sm80, GH100 sm90,
+    GB10x sm10x); consumer dies run every fp64 op on the 1/64-rate CUDA cores."""
+    if _NPU:
+        return False
+    major, minor = torch.cuda.get_device_capability(0)
+    return (major, minor) == (8, 0) or major in (9, 10)
+
+
 # --- fp4 helpers: operand/scale construction, swizzled size, decode LUT for the gates ------
 
 def _sf_numel(rows, K, block):
@@ -412,7 +484,9 @@ def _fp4_operands(M, N, K, block, sf_byte):
 
 
 def _rel_err(got, ref):
-    return ((got.float() - ref).abs().max() / ref.abs().max().clamp_min(1e-6)).item()
+    # compare in float64 — an fp32 cast here would cap accuracy at ~1e-7
+    got, ref = got.double(), ref.double()
+    return ((got - ref).abs().max() / ref.abs().max().clamp_min(1e-6)).item()
 
 
 def _lt_gate(mode):
@@ -506,8 +580,31 @@ def case_fp16():
     return _case_matmul(torch.float16, _LT_FP16, "fp16")
 
 
+# --- fp64: tensor-core row (default, like every other dtype) + CUDA-core row ----------------
 def case_fp64():
+    op = "torch.matmul"
+    if _NPU:
+        return op, None, "The NPU has no fp64 tensor cores."
+    if not _fp64_tc_hw():
+        return op, None, ("fp64 tensor cores exist only on datacenter dies (GA100/GH100/"
+                          "GB10x); this die runs fp64 on the CUDA cores — see fp64_cc.")
     return _case_matmul(torch.float64, _LT_FP64, "fp64")
+
+
+def case_fp64_cc():
+    op = "fma64 reg-chains"
+    if _NPU:  # no fp64 tensor cores there: the plain matmul is the whole story
+        return _case_matmul(torch.float64, _LT_FP64, "fp64")
+
+    def prepare(M, N, K):
+        cands = _fma_cands(M, N, K)
+        if not _fp64_tc_hw():  # consumer die: library DGEMM already runs on CUDA cores
+            a = torch.randn(M, K, device=DEV, dtype=torch.float64)
+            b = torch.randn(N, K, device=DEV, dtype=torch.float64)  # (N,K): TN layout
+            cands.append((lambda: a @ b.t(), "torch.matmul"))
+        return cands
+
+    return op, prepare, None
 
 
 def case_fp32():
@@ -659,6 +756,7 @@ def case_mxfp4():
 # One self-contained benchmark per dtype/format.
 CASES = {
     "fp64": case_fp64,
+    "fp64_cc": case_fp64_cc,
     "fp32": case_fp32,
     "tf32": case_tf32,
     "bf16": case_bf16,
@@ -711,13 +809,13 @@ def main():
     print(f"tests  : {' '.join(selected)}   warmup={args.warmup}  iters={args.iters}   "
           f"backends={args.backends}")
     print("=" * 78)
-    print(f"{'dtype':7}{'operator':28}{'best shape':>18}{'meas TF':>10}")
+    print(f"{'dtype':8}{'operator':28}{'best shape':>18}{'meas TF':>10}")
     print("-" * 78)
 
     for dtype in selected:
         op, prepare, note = CASES[dtype]()
         if prepare is None:  # reserved case: recipe known, kernels/ops not on this backend
-            print(f"{dtype:<7}{op:<28}{'—':>18}{'RESERVED':>10}")
+            print(f"{dtype:<8}{op:<28}{'—':>18}{'RESERVED':>10}")
             print(textwrap.fill(note, width=78, initial_indent=" " * 14,
                                 subsequent_indent=" " * 14))
             continue
@@ -742,11 +840,11 @@ def main():
                 api.empty_cache()
 
         if best_shape is None:
-            print(f"{dtype:<7}{op:<28}{'—':>18}{'FAILED':>10}")
+            print(f"{dtype:<8}{op:<28}{'—':>18}{'FAILED':>10}")
             if last_err is not None:
                 print(f"            ({type(last_err).__name__}: {str(last_err)[:80]})")
             continue
-        print(f"{dtype:<7}{best_label:<28}{str(best_shape):>18}{best_tf:>10.1f}")
+        print(f"{dtype:<8}{best_label:<28}{str(best_shape):>18}{best_tf:>10.1f}")
 
     print("-" * 78)
     print("measured = best kernel time across swept shapes (dense, no sparsity).")
