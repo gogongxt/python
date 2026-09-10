@@ -1864,7 +1864,7 @@ Glm4MoeConfig {
   "routed_scaling_factor": 2.5,
   "tie_word_embeddings": false,
   "topk_group": 1,
-  "transformers_version": "5.7.0",
+  "transformers_version": "5.16.1",
   "use_cache": true,
   "use_qk_norm": true,
   "vocab_size": 151552
@@ -1910,7 +1910,7 @@ Glm4MoeModel(
         (k_norm): Glm4MoeRMSNorm((128,), eps=1e-05)
       )
       (mlp): Glm4MoeMoE(
-        (experts): Glm4MoeNaiveMoe(
+        (experts): Glm4MoeExperts(
           (act_fn): SiLUActivation()
         )
         (gate): Glm4MoeTopkRouter()

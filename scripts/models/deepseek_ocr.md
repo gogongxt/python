@@ -133,7 +133,7 @@
 
 <details><summary>Transformers 配置</summary>
 
-**错误**: Transformers 解析配置失败 - `This modeling file requires the following packages that were not found in your environment: addict, matplotlib. Run `pip install addict matplotlib``
+**错误**: Transformers 解析配置失败 - `This modeling file requires the following packages that were not found in your environment: torchvision. Run `pip install torchvision``
 
 </details>
 

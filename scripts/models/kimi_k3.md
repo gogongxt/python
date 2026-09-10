@@ -612,7 +612,7 @@ KimiK3Config {
     "vocab_size": 163840
   },
   "tie_word_embeddings": false,
-  "transformers_version": "5.12.1",
+  "transformers_version": "5.16.1",
   "vision_config": {
     "_name_or_path": "",
     "activation_func": "gelu_pytorch_tanh",

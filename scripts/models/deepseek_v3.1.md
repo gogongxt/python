@@ -159,7 +159,7 @@ DeepseekV3Config {
   "tie_word_embeddings": false,
   "topk_group": 4,
   "topk_method": "noaux_tc",
-  "transformers_version": "5.7.0",
+  "transformers_version": "5.16.1",
   "use_cache": true,
   "v_head_dim": 128,
   "vocab_size": 129280
@@ -207,7 +207,7 @@ DeepseekV3Model(
         (o_proj): Linear(in_features=16384, out_features=7168, bias=False)
       )
       (mlp): DeepseekV3MoE(
-        (experts): DeepseekV3NaiveMoe(
+        (experts): DeepseekV3Experts(
           (act_fn): SiLUActivation()
         )
         (gate): DeepseekV3TopkRouter()

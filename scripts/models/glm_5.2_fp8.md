@@ -815,6 +815,7 @@ GlmMoeDsaConfig {
   ],
   "ep_size": 1,
   "first_k_dense_replace": 3,
+  "head_dim": 64,
   "hidden_act": "silu",
   "hidden_size": 6144,
   "index_head_dim": 128,
@@ -908,7 +909,88 @@ GlmMoeDsaConfig {
   "initializer_range": 0.02,
   "intermediate_size": 12288,
   "kv_lora_rank": 512,
+  "layer_types": [
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention"
+  ],
   "max_position_embeddings": 1048576,
+  "mlp_bias": false,
   "mlp_layer_types": [
     "dense",
     "dense",
@@ -1006,7 +1088,7 @@ GlmMoeDsaConfig {
   "q_lora_rank": 2048,
   "qk_head_dim": 256,
   "qk_nope_head_dim": 192,
-  "qk_rope_head_dim": 192,
+  "qk_rope_head_dim": 64,
   "quantization_config": {
     "activation_scheme": "dynamic",
     "fmt": "e4m3",
@@ -1570,7 +1652,7 @@ GlmMoeDsaConfig {
   "tie_word_embeddings": false,
   "topk_group": 1,
   "topk_method": "noaux_tc",
-  "transformers_version": "5.7.0",
+  "transformers_version": "5.16.1",
   "use_cache": true,
   "v_head_dim": 256,
   "vocab_size": 154880
@@ -1593,14 +1675,14 @@ GlmMoeDsaModel(
         (q_a_proj): Linear(in_features=6144, out_features=2048, bias=False)
         (q_a_layernorm): GlmMoeDsaRMSNorm((2048,), eps=1e-06)
         (q_b_proj): Linear(in_features=2048, out_features=16384, bias=False)
-        (kv_a_proj_with_mqa): Linear(in_features=6144, out_features=704, bias=False)
+        (kv_a_proj_with_mqa): Linear(in_features=6144, out_features=576, bias=False)
         (kv_a_layernorm): GlmMoeDsaRMSNorm((512,), eps=1e-06)
         (kv_b_proj): Linear(in_features=512, out_features=28672, bias=False)
         (o_proj): Linear(in_features=16384, out_features=6144, bias=False)
         (indexer): GlmMoeDsaIndexer(
           (wq_b): Linear(in_features=2048, out_features=4096, bias=False)
           (wk): Linear(in_features=6144, out_features=128, bias=False)
-          (k_norm): LayerNorm((128,), eps=1e-06, elementwise_affine=True)
+          (k_norm): LayerNorm((128,), eps=1e-06, elementwise_affine=True, bias=True)
           (weights_proj): Linear(in_features=6144, out_features=32, bias=False)
         )
       )
@@ -1613,24 +1695,1026 @@ GlmMoeDsaModel(
       (input_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
       (post_attention_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
     )
-    (3-77): 75 x GlmMoeDsaDecoderLayer(
+    (3-5): 3 x GlmMoeDsaDecoderLayer(
       (self_attn): GlmMoeDsaAttention(
         (q_a_proj): Linear(in_features=6144, out_features=2048, bias=False)
         (q_a_layernorm): GlmMoeDsaRMSNorm((2048,), eps=1e-06)
         (q_b_proj): Linear(in_features=2048, out_features=16384, bias=False)
-        (kv_a_proj_with_mqa): Linear(in_features=6144, out_features=704, bias=False)
+        (kv_a_proj_with_mqa): Linear(in_features=6144, out_features=576, bias=False)
+        (kv_a_layernorm): GlmMoeDsaRMSNorm((512,), eps=1e-06)
+        (kv_b_proj): Linear(in_features=512, out_features=28672, bias=False)
+        (o_proj): Linear(in_features=16384, out_features=6144, bias=False)
+      )
+      (mlp): GlmMoeDsaMoE(
+        (experts): GlmMoeDsaExperts(
+          (act_fn): SiLUActivation()
+        )
+        (gate): GlmMoeDsaTopkRouter()
+        (shared_experts): GlmMoeDsaMLP(
+          (gate_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (up_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (down_proj): Linear(in_features=2048, out_features=6144, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+      (post_attention_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+    )
+    (6): GlmMoeDsaDecoderLayer(
+      (self_attn): GlmMoeDsaAttention(
+        (q_a_proj): Linear(in_features=6144, out_features=2048, bias=False)
+        (q_a_layernorm): GlmMoeDsaRMSNorm((2048,), eps=1e-06)
+        (q_b_proj): Linear(in_features=2048, out_features=16384, bias=False)
+        (kv_a_proj_with_mqa): Linear(in_features=6144, out_features=576, bias=False)
         (kv_a_layernorm): GlmMoeDsaRMSNorm((512,), eps=1e-06)
         (kv_b_proj): Linear(in_features=512, out_features=28672, bias=False)
         (o_proj): Linear(in_features=16384, out_features=6144, bias=False)
         (indexer): GlmMoeDsaIndexer(
           (wq_b): Linear(in_features=2048, out_features=4096, bias=False)
           (wk): Linear(in_features=6144, out_features=128, bias=False)
-          (k_norm): LayerNorm((128,), eps=1e-06, elementwise_affine=True)
+          (k_norm): LayerNorm((128,), eps=1e-06, elementwise_affine=True, bias=True)
           (weights_proj): Linear(in_features=6144, out_features=32, bias=False)
         )
       )
       (mlp): GlmMoeDsaMoE(
-        (experts): GlmMoeDsaNaiveMoe(
+        (experts): GlmMoeDsaExperts(
+          (act_fn): SiLUActivation()
+        )
+        (gate): GlmMoeDsaTopkRouter()
+        (shared_experts): GlmMoeDsaMLP(
+          (gate_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (up_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (down_proj): Linear(in_features=2048, out_features=6144, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+      (post_attention_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+    )
+    (7-9): 3 x GlmMoeDsaDecoderLayer(
+      (self_attn): GlmMoeDsaAttention(
+        (q_a_proj): Linear(in_features=6144, out_features=2048, bias=False)
+        (q_a_layernorm): GlmMoeDsaRMSNorm((2048,), eps=1e-06)
+        (q_b_proj): Linear(in_features=2048, out_features=16384, bias=False)
+        (kv_a_proj_with_mqa): Linear(in_features=6144, out_features=576, bias=False)
+        (kv_a_layernorm): GlmMoeDsaRMSNorm((512,), eps=1e-06)
+        (kv_b_proj): Linear(in_features=512, out_features=28672, bias=False)
+        (o_proj): Linear(in_features=16384, out_features=6144, bias=False)
+      )
+      (mlp): GlmMoeDsaMoE(
+        (experts): GlmMoeDsaExperts(
+          (act_fn): SiLUActivation()
+        )
+        (gate): GlmMoeDsaTopkRouter()
+        (shared_experts): GlmMoeDsaMLP(
+          (gate_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (up_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (down_proj): Linear(in_features=2048, out_features=6144, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+      (post_attention_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+    )
+    (10): GlmMoeDsaDecoderLayer(
+      (self_attn): GlmMoeDsaAttention(
+        (q_a_proj): Linear(in_features=6144, out_features=2048, bias=False)
+        (q_a_layernorm): GlmMoeDsaRMSNorm((2048,), eps=1e-06)
+        (q_b_proj): Linear(in_features=2048, out_features=16384, bias=False)
+        (kv_a_proj_with_mqa): Linear(in_features=6144, out_features=576, bias=False)
+        (kv_a_layernorm): GlmMoeDsaRMSNorm((512,), eps=1e-06)
+        (kv_b_proj): Linear(in_features=512, out_features=28672, bias=False)
+        (o_proj): Linear(in_features=16384, out_features=6144, bias=False)
+        (indexer): GlmMoeDsaIndexer(
+          (wq_b): Linear(in_features=2048, out_features=4096, bias=False)
+          (wk): Linear(in_features=6144, out_features=128, bias=False)
+          (k_norm): LayerNorm((128,), eps=1e-06, elementwise_affine=True, bias=True)
+          (weights_proj): Linear(in_features=6144, out_features=32, bias=False)
+        )
+      )
+      (mlp): GlmMoeDsaMoE(
+        (experts): GlmMoeDsaExperts(
+          (act_fn): SiLUActivation()
+        )
+        (gate): GlmMoeDsaTopkRouter()
+        (shared_experts): GlmMoeDsaMLP(
+          (gate_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (up_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (down_proj): Linear(in_features=2048, out_features=6144, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+      (post_attention_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+    )
+    (11-13): 3 x GlmMoeDsaDecoderLayer(
+      (self_attn): GlmMoeDsaAttention(
+        (q_a_proj): Linear(in_features=6144, out_features=2048, bias=False)
+        (q_a_layernorm): GlmMoeDsaRMSNorm((2048,), eps=1e-06)
+        (q_b_proj): Linear(in_features=2048, out_features=16384, bias=False)
+        (kv_a_proj_with_mqa): Linear(in_features=6144, out_features=576, bias=False)
+        (kv_a_layernorm): GlmMoeDsaRMSNorm((512,), eps=1e-06)
+        (kv_b_proj): Linear(in_features=512, out_features=28672, bias=False)
+        (o_proj): Linear(in_features=16384, out_features=6144, bias=False)
+      )
+      (mlp): GlmMoeDsaMoE(
+        (experts): GlmMoeDsaExperts(
+          (act_fn): SiLUActivation()
+        )
+        (gate): GlmMoeDsaTopkRouter()
+        (shared_experts): GlmMoeDsaMLP(
+          (gate_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (up_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (down_proj): Linear(in_features=2048, out_features=6144, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+      (post_attention_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+    )
+    (14): GlmMoeDsaDecoderLayer(
+      (self_attn): GlmMoeDsaAttention(
+        (q_a_proj): Linear(in_features=6144, out_features=2048, bias=False)
+        (q_a_layernorm): GlmMoeDsaRMSNorm((2048,), eps=1e-06)
+        (q_b_proj): Linear(in_features=2048, out_features=16384, bias=False)
+        (kv_a_proj_with_mqa): Linear(in_features=6144, out_features=576, bias=False)
+        (kv_a_layernorm): GlmMoeDsaRMSNorm((512,), eps=1e-06)
+        (kv_b_proj): Linear(in_features=512, out_features=28672, bias=False)
+        (o_proj): Linear(in_features=16384, out_features=6144, bias=False)
+        (indexer): GlmMoeDsaIndexer(
+          (wq_b): Linear(in_features=2048, out_features=4096, bias=False)
+          (wk): Linear(in_features=6144, out_features=128, bias=False)
+          (k_norm): LayerNorm((128,), eps=1e-06, elementwise_affine=True, bias=True)
+          (weights_proj): Linear(in_features=6144, out_features=32, bias=False)
+        )
+      )
+      (mlp): GlmMoeDsaMoE(
+        (experts): GlmMoeDsaExperts(
+          (act_fn): SiLUActivation()
+        )
+        (gate): GlmMoeDsaTopkRouter()
+        (shared_experts): GlmMoeDsaMLP(
+          (gate_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (up_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (down_proj): Linear(in_features=2048, out_features=6144, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+      (post_attention_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+    )
+    (15-17): 3 x GlmMoeDsaDecoderLayer(
+      (self_attn): GlmMoeDsaAttention(
+        (q_a_proj): Linear(in_features=6144, out_features=2048, bias=False)
+        (q_a_layernorm): GlmMoeDsaRMSNorm((2048,), eps=1e-06)
+        (q_b_proj): Linear(in_features=2048, out_features=16384, bias=False)
+        (kv_a_proj_with_mqa): Linear(in_features=6144, out_features=576, bias=False)
+        (kv_a_layernorm): GlmMoeDsaRMSNorm((512,), eps=1e-06)
+        (kv_b_proj): Linear(in_features=512, out_features=28672, bias=False)
+        (o_proj): Linear(in_features=16384, out_features=6144, bias=False)
+      )
+      (mlp): GlmMoeDsaMoE(
+        (experts): GlmMoeDsaExperts(
+          (act_fn): SiLUActivation()
+        )
+        (gate): GlmMoeDsaTopkRouter()
+        (shared_experts): GlmMoeDsaMLP(
+          (gate_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (up_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (down_proj): Linear(in_features=2048, out_features=6144, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+      (post_attention_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+    )
+    (18): GlmMoeDsaDecoderLayer(
+      (self_attn): GlmMoeDsaAttention(
+        (q_a_proj): Linear(in_features=6144, out_features=2048, bias=False)
+        (q_a_layernorm): GlmMoeDsaRMSNorm((2048,), eps=1e-06)
+        (q_b_proj): Linear(in_features=2048, out_features=16384, bias=False)
+        (kv_a_proj_with_mqa): Linear(in_features=6144, out_features=576, bias=False)
+        (kv_a_layernorm): GlmMoeDsaRMSNorm((512,), eps=1e-06)
+        (kv_b_proj): Linear(in_features=512, out_features=28672, bias=False)
+        (o_proj): Linear(in_features=16384, out_features=6144, bias=False)
+        (indexer): GlmMoeDsaIndexer(
+          (wq_b): Linear(in_features=2048, out_features=4096, bias=False)
+          (wk): Linear(in_features=6144, out_features=128, bias=False)
+          (k_norm): LayerNorm((128,), eps=1e-06, elementwise_affine=True, bias=True)
+          (weights_proj): Linear(in_features=6144, out_features=32, bias=False)
+        )
+      )
+      (mlp): GlmMoeDsaMoE(
+        (experts): GlmMoeDsaExperts(
+          (act_fn): SiLUActivation()
+        )
+        (gate): GlmMoeDsaTopkRouter()
+        (shared_experts): GlmMoeDsaMLP(
+          (gate_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (up_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (down_proj): Linear(in_features=2048, out_features=6144, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+      (post_attention_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+    )
+    (19-21): 3 x GlmMoeDsaDecoderLayer(
+      (self_attn): GlmMoeDsaAttention(
+        (q_a_proj): Linear(in_features=6144, out_features=2048, bias=False)
+        (q_a_layernorm): GlmMoeDsaRMSNorm((2048,), eps=1e-06)
+        (q_b_proj): Linear(in_features=2048, out_features=16384, bias=False)
+        (kv_a_proj_with_mqa): Linear(in_features=6144, out_features=576, bias=False)
+        (kv_a_layernorm): GlmMoeDsaRMSNorm((512,), eps=1e-06)
+        (kv_b_proj): Linear(in_features=512, out_features=28672, bias=False)
+        (o_proj): Linear(in_features=16384, out_features=6144, bias=False)
+      )
+      (mlp): GlmMoeDsaMoE(
+        (experts): GlmMoeDsaExperts(
+          (act_fn): SiLUActivation()
+        )
+        (gate): GlmMoeDsaTopkRouter()
+        (shared_experts): GlmMoeDsaMLP(
+          (gate_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (up_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (down_proj): Linear(in_features=2048, out_features=6144, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+      (post_attention_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+    )
+    (22): GlmMoeDsaDecoderLayer(
+      (self_attn): GlmMoeDsaAttention(
+        (q_a_proj): Linear(in_features=6144, out_features=2048, bias=False)
+        (q_a_layernorm): GlmMoeDsaRMSNorm((2048,), eps=1e-06)
+        (q_b_proj): Linear(in_features=2048, out_features=16384, bias=False)
+        (kv_a_proj_with_mqa): Linear(in_features=6144, out_features=576, bias=False)
+        (kv_a_layernorm): GlmMoeDsaRMSNorm((512,), eps=1e-06)
+        (kv_b_proj): Linear(in_features=512, out_features=28672, bias=False)
+        (o_proj): Linear(in_features=16384, out_features=6144, bias=False)
+        (indexer): GlmMoeDsaIndexer(
+          (wq_b): Linear(in_features=2048, out_features=4096, bias=False)
+          (wk): Linear(in_features=6144, out_features=128, bias=False)
+          (k_norm): LayerNorm((128,), eps=1e-06, elementwise_affine=True, bias=True)
+          (weights_proj): Linear(in_features=6144, out_features=32, bias=False)
+        )
+      )
+      (mlp): GlmMoeDsaMoE(
+        (experts): GlmMoeDsaExperts(
+          (act_fn): SiLUActivation()
+        )
+        (gate): GlmMoeDsaTopkRouter()
+        (shared_experts): GlmMoeDsaMLP(
+          (gate_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (up_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (down_proj): Linear(in_features=2048, out_features=6144, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+      (post_attention_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+    )
+    (23-25): 3 x GlmMoeDsaDecoderLayer(
+      (self_attn): GlmMoeDsaAttention(
+        (q_a_proj): Linear(in_features=6144, out_features=2048, bias=False)
+        (q_a_layernorm): GlmMoeDsaRMSNorm((2048,), eps=1e-06)
+        (q_b_proj): Linear(in_features=2048, out_features=16384, bias=False)
+        (kv_a_proj_with_mqa): Linear(in_features=6144, out_features=576, bias=False)
+        (kv_a_layernorm): GlmMoeDsaRMSNorm((512,), eps=1e-06)
+        (kv_b_proj): Linear(in_features=512, out_features=28672, bias=False)
+        (o_proj): Linear(in_features=16384, out_features=6144, bias=False)
+      )
+      (mlp): GlmMoeDsaMoE(
+        (experts): GlmMoeDsaExperts(
+          (act_fn): SiLUActivation()
+        )
+        (gate): GlmMoeDsaTopkRouter()
+        (shared_experts): GlmMoeDsaMLP(
+          (gate_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (up_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (down_proj): Linear(in_features=2048, out_features=6144, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+      (post_attention_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+    )
+    (26): GlmMoeDsaDecoderLayer(
+      (self_attn): GlmMoeDsaAttention(
+        (q_a_proj): Linear(in_features=6144, out_features=2048, bias=False)
+        (q_a_layernorm): GlmMoeDsaRMSNorm((2048,), eps=1e-06)
+        (q_b_proj): Linear(in_features=2048, out_features=16384, bias=False)
+        (kv_a_proj_with_mqa): Linear(in_features=6144, out_features=576, bias=False)
+        (kv_a_layernorm): GlmMoeDsaRMSNorm((512,), eps=1e-06)
+        (kv_b_proj): Linear(in_features=512, out_features=28672, bias=False)
+        (o_proj): Linear(in_features=16384, out_features=6144, bias=False)
+        (indexer): GlmMoeDsaIndexer(
+          (wq_b): Linear(in_features=2048, out_features=4096, bias=False)
+          (wk): Linear(in_features=6144, out_features=128, bias=False)
+          (k_norm): LayerNorm((128,), eps=1e-06, elementwise_affine=True, bias=True)
+          (weights_proj): Linear(in_features=6144, out_features=32, bias=False)
+        )
+      )
+      (mlp): GlmMoeDsaMoE(
+        (experts): GlmMoeDsaExperts(
+          (act_fn): SiLUActivation()
+        )
+        (gate): GlmMoeDsaTopkRouter()
+        (shared_experts): GlmMoeDsaMLP(
+          (gate_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (up_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (down_proj): Linear(in_features=2048, out_features=6144, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+      (post_attention_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+    )
+    (27-29): 3 x GlmMoeDsaDecoderLayer(
+      (self_attn): GlmMoeDsaAttention(
+        (q_a_proj): Linear(in_features=6144, out_features=2048, bias=False)
+        (q_a_layernorm): GlmMoeDsaRMSNorm((2048,), eps=1e-06)
+        (q_b_proj): Linear(in_features=2048, out_features=16384, bias=False)
+        (kv_a_proj_with_mqa): Linear(in_features=6144, out_features=576, bias=False)
+        (kv_a_layernorm): GlmMoeDsaRMSNorm((512,), eps=1e-06)
+        (kv_b_proj): Linear(in_features=512, out_features=28672, bias=False)
+        (o_proj): Linear(in_features=16384, out_features=6144, bias=False)
+      )
+      (mlp): GlmMoeDsaMoE(
+        (experts): GlmMoeDsaExperts(
+          (act_fn): SiLUActivation()
+        )
+        (gate): GlmMoeDsaTopkRouter()
+        (shared_experts): GlmMoeDsaMLP(
+          (gate_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (up_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (down_proj): Linear(in_features=2048, out_features=6144, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+      (post_attention_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+    )
+    (30): GlmMoeDsaDecoderLayer(
+      (self_attn): GlmMoeDsaAttention(
+        (q_a_proj): Linear(in_features=6144, out_features=2048, bias=False)
+        (q_a_layernorm): GlmMoeDsaRMSNorm((2048,), eps=1e-06)
+        (q_b_proj): Linear(in_features=2048, out_features=16384, bias=False)
+        (kv_a_proj_with_mqa): Linear(in_features=6144, out_features=576, bias=False)
+        (kv_a_layernorm): GlmMoeDsaRMSNorm((512,), eps=1e-06)
+        (kv_b_proj): Linear(in_features=512, out_features=28672, bias=False)
+        (o_proj): Linear(in_features=16384, out_features=6144, bias=False)
+        (indexer): GlmMoeDsaIndexer(
+          (wq_b): Linear(in_features=2048, out_features=4096, bias=False)
+          (wk): Linear(in_features=6144, out_features=128, bias=False)
+          (k_norm): LayerNorm((128,), eps=1e-06, elementwise_affine=True, bias=True)
+          (weights_proj): Linear(in_features=6144, out_features=32, bias=False)
+        )
+      )
+      (mlp): GlmMoeDsaMoE(
+        (experts): GlmMoeDsaExperts(
+          (act_fn): SiLUActivation()
+        )
+        (gate): GlmMoeDsaTopkRouter()
+        (shared_experts): GlmMoeDsaMLP(
+          (gate_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (up_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (down_proj): Linear(in_features=2048, out_features=6144, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+      (post_attention_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+    )
+    (31-33): 3 x GlmMoeDsaDecoderLayer(
+      (self_attn): GlmMoeDsaAttention(
+        (q_a_proj): Linear(in_features=6144, out_features=2048, bias=False)
+        (q_a_layernorm): GlmMoeDsaRMSNorm((2048,), eps=1e-06)
+        (q_b_proj): Linear(in_features=2048, out_features=16384, bias=False)
+        (kv_a_proj_with_mqa): Linear(in_features=6144, out_features=576, bias=False)
+        (kv_a_layernorm): GlmMoeDsaRMSNorm((512,), eps=1e-06)
+        (kv_b_proj): Linear(in_features=512, out_features=28672, bias=False)
+        (o_proj): Linear(in_features=16384, out_features=6144, bias=False)
+      )
+      (mlp): GlmMoeDsaMoE(
+        (experts): GlmMoeDsaExperts(
+          (act_fn): SiLUActivation()
+        )
+        (gate): GlmMoeDsaTopkRouter()
+        (shared_experts): GlmMoeDsaMLP(
+          (gate_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (up_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (down_proj): Linear(in_features=2048, out_features=6144, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+      (post_attention_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+    )
+    (34): GlmMoeDsaDecoderLayer(
+      (self_attn): GlmMoeDsaAttention(
+        (q_a_proj): Linear(in_features=6144, out_features=2048, bias=False)
+        (q_a_layernorm): GlmMoeDsaRMSNorm((2048,), eps=1e-06)
+        (q_b_proj): Linear(in_features=2048, out_features=16384, bias=False)
+        (kv_a_proj_with_mqa): Linear(in_features=6144, out_features=576, bias=False)
+        (kv_a_layernorm): GlmMoeDsaRMSNorm((512,), eps=1e-06)
+        (kv_b_proj): Linear(in_features=512, out_features=28672, bias=False)
+        (o_proj): Linear(in_features=16384, out_features=6144, bias=False)
+        (indexer): GlmMoeDsaIndexer(
+          (wq_b): Linear(in_features=2048, out_features=4096, bias=False)
+          (wk): Linear(in_features=6144, out_features=128, bias=False)
+          (k_norm): LayerNorm((128,), eps=1e-06, elementwise_affine=True, bias=True)
+          (weights_proj): Linear(in_features=6144, out_features=32, bias=False)
+        )
+      )
+      (mlp): GlmMoeDsaMoE(
+        (experts): GlmMoeDsaExperts(
+          (act_fn): SiLUActivation()
+        )
+        (gate): GlmMoeDsaTopkRouter()
+        (shared_experts): GlmMoeDsaMLP(
+          (gate_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (up_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (down_proj): Linear(in_features=2048, out_features=6144, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+      (post_attention_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+    )
+    (35-37): 3 x GlmMoeDsaDecoderLayer(
+      (self_attn): GlmMoeDsaAttention(
+        (q_a_proj): Linear(in_features=6144, out_features=2048, bias=False)
+        (q_a_layernorm): GlmMoeDsaRMSNorm((2048,), eps=1e-06)
+        (q_b_proj): Linear(in_features=2048, out_features=16384, bias=False)
+        (kv_a_proj_with_mqa): Linear(in_features=6144, out_features=576, bias=False)
+        (kv_a_layernorm): GlmMoeDsaRMSNorm((512,), eps=1e-06)
+        (kv_b_proj): Linear(in_features=512, out_features=28672, bias=False)
+        (o_proj): Linear(in_features=16384, out_features=6144, bias=False)
+      )
+      (mlp): GlmMoeDsaMoE(
+        (experts): GlmMoeDsaExperts(
+          (act_fn): SiLUActivation()
+        )
+        (gate): GlmMoeDsaTopkRouter()
+        (shared_experts): GlmMoeDsaMLP(
+          (gate_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (up_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (down_proj): Linear(in_features=2048, out_features=6144, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+      (post_attention_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+    )
+    (38): GlmMoeDsaDecoderLayer(
+      (self_attn): GlmMoeDsaAttention(
+        (q_a_proj): Linear(in_features=6144, out_features=2048, bias=False)
+        (q_a_layernorm): GlmMoeDsaRMSNorm((2048,), eps=1e-06)
+        (q_b_proj): Linear(in_features=2048, out_features=16384, bias=False)
+        (kv_a_proj_with_mqa): Linear(in_features=6144, out_features=576, bias=False)
+        (kv_a_layernorm): GlmMoeDsaRMSNorm((512,), eps=1e-06)
+        (kv_b_proj): Linear(in_features=512, out_features=28672, bias=False)
+        (o_proj): Linear(in_features=16384, out_features=6144, bias=False)
+        (indexer): GlmMoeDsaIndexer(
+          (wq_b): Linear(in_features=2048, out_features=4096, bias=False)
+          (wk): Linear(in_features=6144, out_features=128, bias=False)
+          (k_norm): LayerNorm((128,), eps=1e-06, elementwise_affine=True, bias=True)
+          (weights_proj): Linear(in_features=6144, out_features=32, bias=False)
+        )
+      )
+      (mlp): GlmMoeDsaMoE(
+        (experts): GlmMoeDsaExperts(
+          (act_fn): SiLUActivation()
+        )
+        (gate): GlmMoeDsaTopkRouter()
+        (shared_experts): GlmMoeDsaMLP(
+          (gate_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (up_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (down_proj): Linear(in_features=2048, out_features=6144, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+      (post_attention_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+    )
+    (39-41): 3 x GlmMoeDsaDecoderLayer(
+      (self_attn): GlmMoeDsaAttention(
+        (q_a_proj): Linear(in_features=6144, out_features=2048, bias=False)
+        (q_a_layernorm): GlmMoeDsaRMSNorm((2048,), eps=1e-06)
+        (q_b_proj): Linear(in_features=2048, out_features=16384, bias=False)
+        (kv_a_proj_with_mqa): Linear(in_features=6144, out_features=576, bias=False)
+        (kv_a_layernorm): GlmMoeDsaRMSNorm((512,), eps=1e-06)
+        (kv_b_proj): Linear(in_features=512, out_features=28672, bias=False)
+        (o_proj): Linear(in_features=16384, out_features=6144, bias=False)
+      )
+      (mlp): GlmMoeDsaMoE(
+        (experts): GlmMoeDsaExperts(
+          (act_fn): SiLUActivation()
+        )
+        (gate): GlmMoeDsaTopkRouter()
+        (shared_experts): GlmMoeDsaMLP(
+          (gate_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (up_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (down_proj): Linear(in_features=2048, out_features=6144, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+      (post_attention_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+    )
+    (42): GlmMoeDsaDecoderLayer(
+      (self_attn): GlmMoeDsaAttention(
+        (q_a_proj): Linear(in_features=6144, out_features=2048, bias=False)
+        (q_a_layernorm): GlmMoeDsaRMSNorm((2048,), eps=1e-06)
+        (q_b_proj): Linear(in_features=2048, out_features=16384, bias=False)
+        (kv_a_proj_with_mqa): Linear(in_features=6144, out_features=576, bias=False)
+        (kv_a_layernorm): GlmMoeDsaRMSNorm((512,), eps=1e-06)
+        (kv_b_proj): Linear(in_features=512, out_features=28672, bias=False)
+        (o_proj): Linear(in_features=16384, out_features=6144, bias=False)
+        (indexer): GlmMoeDsaIndexer(
+          (wq_b): Linear(in_features=2048, out_features=4096, bias=False)
+          (wk): Linear(in_features=6144, out_features=128, bias=False)
+          (k_norm): LayerNorm((128,), eps=1e-06, elementwise_affine=True, bias=True)
+          (weights_proj): Linear(in_features=6144, out_features=32, bias=False)
+        )
+      )
+      (mlp): GlmMoeDsaMoE(
+        (experts): GlmMoeDsaExperts(
+          (act_fn): SiLUActivation()
+        )
+        (gate): GlmMoeDsaTopkRouter()
+        (shared_experts): GlmMoeDsaMLP(
+          (gate_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (up_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (down_proj): Linear(in_features=2048, out_features=6144, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+      (post_attention_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+    )
+    (43-45): 3 x GlmMoeDsaDecoderLayer(
+      (self_attn): GlmMoeDsaAttention(
+        (q_a_proj): Linear(in_features=6144, out_features=2048, bias=False)
+        (q_a_layernorm): GlmMoeDsaRMSNorm((2048,), eps=1e-06)
+        (q_b_proj): Linear(in_features=2048, out_features=16384, bias=False)
+        (kv_a_proj_with_mqa): Linear(in_features=6144, out_features=576, bias=False)
+        (kv_a_layernorm): GlmMoeDsaRMSNorm((512,), eps=1e-06)
+        (kv_b_proj): Linear(in_features=512, out_features=28672, bias=False)
+        (o_proj): Linear(in_features=16384, out_features=6144, bias=False)
+      )
+      (mlp): GlmMoeDsaMoE(
+        (experts): GlmMoeDsaExperts(
+          (act_fn): SiLUActivation()
+        )
+        (gate): GlmMoeDsaTopkRouter()
+        (shared_experts): GlmMoeDsaMLP(
+          (gate_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (up_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (down_proj): Linear(in_features=2048, out_features=6144, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+      (post_attention_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+    )
+    (46): GlmMoeDsaDecoderLayer(
+      (self_attn): GlmMoeDsaAttention(
+        (q_a_proj): Linear(in_features=6144, out_features=2048, bias=False)
+        (q_a_layernorm): GlmMoeDsaRMSNorm((2048,), eps=1e-06)
+        (q_b_proj): Linear(in_features=2048, out_features=16384, bias=False)
+        (kv_a_proj_with_mqa): Linear(in_features=6144, out_features=576, bias=False)
+        (kv_a_layernorm): GlmMoeDsaRMSNorm((512,), eps=1e-06)
+        (kv_b_proj): Linear(in_features=512, out_features=28672, bias=False)
+        (o_proj): Linear(in_features=16384, out_features=6144, bias=False)
+        (indexer): GlmMoeDsaIndexer(
+          (wq_b): Linear(in_features=2048, out_features=4096, bias=False)
+          (wk): Linear(in_features=6144, out_features=128, bias=False)
+          (k_norm): LayerNorm((128,), eps=1e-06, elementwise_affine=True, bias=True)
+          (weights_proj): Linear(in_features=6144, out_features=32, bias=False)
+        )
+      )
+      (mlp): GlmMoeDsaMoE(
+        (experts): GlmMoeDsaExperts(
+          (act_fn): SiLUActivation()
+        )
+        (gate): GlmMoeDsaTopkRouter()
+        (shared_experts): GlmMoeDsaMLP(
+          (gate_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (up_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (down_proj): Linear(in_features=2048, out_features=6144, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+      (post_attention_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+    )
+    (47-49): 3 x GlmMoeDsaDecoderLayer(
+      (self_attn): GlmMoeDsaAttention(
+        (q_a_proj): Linear(in_features=6144, out_features=2048, bias=False)
+        (q_a_layernorm): GlmMoeDsaRMSNorm((2048,), eps=1e-06)
+        (q_b_proj): Linear(in_features=2048, out_features=16384, bias=False)
+        (kv_a_proj_with_mqa): Linear(in_features=6144, out_features=576, bias=False)
+        (kv_a_layernorm): GlmMoeDsaRMSNorm((512,), eps=1e-06)
+        (kv_b_proj): Linear(in_features=512, out_features=28672, bias=False)
+        (o_proj): Linear(in_features=16384, out_features=6144, bias=False)
+      )
+      (mlp): GlmMoeDsaMoE(
+        (experts): GlmMoeDsaExperts(
+          (act_fn): SiLUActivation()
+        )
+        (gate): GlmMoeDsaTopkRouter()
+        (shared_experts): GlmMoeDsaMLP(
+          (gate_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (up_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (down_proj): Linear(in_features=2048, out_features=6144, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+      (post_attention_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+    )
+    (50): GlmMoeDsaDecoderLayer(
+      (self_attn): GlmMoeDsaAttention(
+        (q_a_proj): Linear(in_features=6144, out_features=2048, bias=False)
+        (q_a_layernorm): GlmMoeDsaRMSNorm((2048,), eps=1e-06)
+        (q_b_proj): Linear(in_features=2048, out_features=16384, bias=False)
+        (kv_a_proj_with_mqa): Linear(in_features=6144, out_features=576, bias=False)
+        (kv_a_layernorm): GlmMoeDsaRMSNorm((512,), eps=1e-06)
+        (kv_b_proj): Linear(in_features=512, out_features=28672, bias=False)
+        (o_proj): Linear(in_features=16384, out_features=6144, bias=False)
+        (indexer): GlmMoeDsaIndexer(
+          (wq_b): Linear(in_features=2048, out_features=4096, bias=False)
+          (wk): Linear(in_features=6144, out_features=128, bias=False)
+          (k_norm): LayerNorm((128,), eps=1e-06, elementwise_affine=True, bias=True)
+          (weights_proj): Linear(in_features=6144, out_features=32, bias=False)
+        )
+      )
+      (mlp): GlmMoeDsaMoE(
+        (experts): GlmMoeDsaExperts(
+          (act_fn): SiLUActivation()
+        )
+        (gate): GlmMoeDsaTopkRouter()
+        (shared_experts): GlmMoeDsaMLP(
+          (gate_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (up_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (down_proj): Linear(in_features=2048, out_features=6144, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+      (post_attention_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+    )
+    (51-53): 3 x GlmMoeDsaDecoderLayer(
+      (self_attn): GlmMoeDsaAttention(
+        (q_a_proj): Linear(in_features=6144, out_features=2048, bias=False)
+        (q_a_layernorm): GlmMoeDsaRMSNorm((2048,), eps=1e-06)
+        (q_b_proj): Linear(in_features=2048, out_features=16384, bias=False)
+        (kv_a_proj_with_mqa): Linear(in_features=6144, out_features=576, bias=False)
+        (kv_a_layernorm): GlmMoeDsaRMSNorm((512,), eps=1e-06)
+        (kv_b_proj): Linear(in_features=512, out_features=28672, bias=False)
+        (o_proj): Linear(in_features=16384, out_features=6144, bias=False)
+      )
+      (mlp): GlmMoeDsaMoE(
+        (experts): GlmMoeDsaExperts(
+          (act_fn): SiLUActivation()
+        )
+        (gate): GlmMoeDsaTopkRouter()
+        (shared_experts): GlmMoeDsaMLP(
+          (gate_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (up_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (down_proj): Linear(in_features=2048, out_features=6144, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+      (post_attention_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+    )
+    (54): GlmMoeDsaDecoderLayer(
+      (self_attn): GlmMoeDsaAttention(
+        (q_a_proj): Linear(in_features=6144, out_features=2048, bias=False)
+        (q_a_layernorm): GlmMoeDsaRMSNorm((2048,), eps=1e-06)
+        (q_b_proj): Linear(in_features=2048, out_features=16384, bias=False)
+        (kv_a_proj_with_mqa): Linear(in_features=6144, out_features=576, bias=False)
+        (kv_a_layernorm): GlmMoeDsaRMSNorm((512,), eps=1e-06)
+        (kv_b_proj): Linear(in_features=512, out_features=28672, bias=False)
+        (o_proj): Linear(in_features=16384, out_features=6144, bias=False)
+        (indexer): GlmMoeDsaIndexer(
+          (wq_b): Linear(in_features=2048, out_features=4096, bias=False)
+          (wk): Linear(in_features=6144, out_features=128, bias=False)
+          (k_norm): LayerNorm((128,), eps=1e-06, elementwise_affine=True, bias=True)
+          (weights_proj): Linear(in_features=6144, out_features=32, bias=False)
+        )
+      )
+      (mlp): GlmMoeDsaMoE(
+        (experts): GlmMoeDsaExperts(
+          (act_fn): SiLUActivation()
+        )
+        (gate): GlmMoeDsaTopkRouter()
+        (shared_experts): GlmMoeDsaMLP(
+          (gate_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (up_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (down_proj): Linear(in_features=2048, out_features=6144, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+      (post_attention_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+    )
+    (55-57): 3 x GlmMoeDsaDecoderLayer(
+      (self_attn): GlmMoeDsaAttention(
+        (q_a_proj): Linear(in_features=6144, out_features=2048, bias=False)
+        (q_a_layernorm): GlmMoeDsaRMSNorm((2048,), eps=1e-06)
+        (q_b_proj): Linear(in_features=2048, out_features=16384, bias=False)
+        (kv_a_proj_with_mqa): Linear(in_features=6144, out_features=576, bias=False)
+        (kv_a_layernorm): GlmMoeDsaRMSNorm((512,), eps=1e-06)
+        (kv_b_proj): Linear(in_features=512, out_features=28672, bias=False)
+        (o_proj): Linear(in_features=16384, out_features=6144, bias=False)
+      )
+      (mlp): GlmMoeDsaMoE(
+        (experts): GlmMoeDsaExperts(
+          (act_fn): SiLUActivation()
+        )
+        (gate): GlmMoeDsaTopkRouter()
+        (shared_experts): GlmMoeDsaMLP(
+          (gate_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (up_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (down_proj): Linear(in_features=2048, out_features=6144, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+      (post_attention_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+    )
+    (58): GlmMoeDsaDecoderLayer(
+      (self_attn): GlmMoeDsaAttention(
+        (q_a_proj): Linear(in_features=6144, out_features=2048, bias=False)
+        (q_a_layernorm): GlmMoeDsaRMSNorm((2048,), eps=1e-06)
+        (q_b_proj): Linear(in_features=2048, out_features=16384, bias=False)
+        (kv_a_proj_with_mqa): Linear(in_features=6144, out_features=576, bias=False)
+        (kv_a_layernorm): GlmMoeDsaRMSNorm((512,), eps=1e-06)
+        (kv_b_proj): Linear(in_features=512, out_features=28672, bias=False)
+        (o_proj): Linear(in_features=16384, out_features=6144, bias=False)
+        (indexer): GlmMoeDsaIndexer(
+          (wq_b): Linear(in_features=2048, out_features=4096, bias=False)
+          (wk): Linear(in_features=6144, out_features=128, bias=False)
+          (k_norm): LayerNorm((128,), eps=1e-06, elementwise_affine=True, bias=True)
+          (weights_proj): Linear(in_features=6144, out_features=32, bias=False)
+        )
+      )
+      (mlp): GlmMoeDsaMoE(
+        (experts): GlmMoeDsaExperts(
+          (act_fn): SiLUActivation()
+        )
+        (gate): GlmMoeDsaTopkRouter()
+        (shared_experts): GlmMoeDsaMLP(
+          (gate_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (up_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (down_proj): Linear(in_features=2048, out_features=6144, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+      (post_attention_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+    )
+    (59-61): 3 x GlmMoeDsaDecoderLayer(
+      (self_attn): GlmMoeDsaAttention(
+        (q_a_proj): Linear(in_features=6144, out_features=2048, bias=False)
+        (q_a_layernorm): GlmMoeDsaRMSNorm((2048,), eps=1e-06)
+        (q_b_proj): Linear(in_features=2048, out_features=16384, bias=False)
+        (kv_a_proj_with_mqa): Linear(in_features=6144, out_features=576, bias=False)
+        (kv_a_layernorm): GlmMoeDsaRMSNorm((512,), eps=1e-06)
+        (kv_b_proj): Linear(in_features=512, out_features=28672, bias=False)
+        (o_proj): Linear(in_features=16384, out_features=6144, bias=False)
+      )
+      (mlp): GlmMoeDsaMoE(
+        (experts): GlmMoeDsaExperts(
+          (act_fn): SiLUActivation()
+        )
+        (gate): GlmMoeDsaTopkRouter()
+        (shared_experts): GlmMoeDsaMLP(
+          (gate_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (up_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (down_proj): Linear(in_features=2048, out_features=6144, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+      (post_attention_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+    )
+    (62): GlmMoeDsaDecoderLayer(
+      (self_attn): GlmMoeDsaAttention(
+        (q_a_proj): Linear(in_features=6144, out_features=2048, bias=False)
+        (q_a_layernorm): GlmMoeDsaRMSNorm((2048,), eps=1e-06)
+        (q_b_proj): Linear(in_features=2048, out_features=16384, bias=False)
+        (kv_a_proj_with_mqa): Linear(in_features=6144, out_features=576, bias=False)
+        (kv_a_layernorm): GlmMoeDsaRMSNorm((512,), eps=1e-06)
+        (kv_b_proj): Linear(in_features=512, out_features=28672, bias=False)
+        (o_proj): Linear(in_features=16384, out_features=6144, bias=False)
+        (indexer): GlmMoeDsaIndexer(
+          (wq_b): Linear(in_features=2048, out_features=4096, bias=False)
+          (wk): Linear(in_features=6144, out_features=128, bias=False)
+          (k_norm): LayerNorm((128,), eps=1e-06, elementwise_affine=True, bias=True)
+          (weights_proj): Linear(in_features=6144, out_features=32, bias=False)
+        )
+      )
+      (mlp): GlmMoeDsaMoE(
+        (experts): GlmMoeDsaExperts(
+          (act_fn): SiLUActivation()
+        )
+        (gate): GlmMoeDsaTopkRouter()
+        (shared_experts): GlmMoeDsaMLP(
+          (gate_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (up_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (down_proj): Linear(in_features=2048, out_features=6144, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+      (post_attention_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+    )
+    (63-65): 3 x GlmMoeDsaDecoderLayer(
+      (self_attn): GlmMoeDsaAttention(
+        (q_a_proj): Linear(in_features=6144, out_features=2048, bias=False)
+        (q_a_layernorm): GlmMoeDsaRMSNorm((2048,), eps=1e-06)
+        (q_b_proj): Linear(in_features=2048, out_features=16384, bias=False)
+        (kv_a_proj_with_mqa): Linear(in_features=6144, out_features=576, bias=False)
+        (kv_a_layernorm): GlmMoeDsaRMSNorm((512,), eps=1e-06)
+        (kv_b_proj): Linear(in_features=512, out_features=28672, bias=False)
+        (o_proj): Linear(in_features=16384, out_features=6144, bias=False)
+      )
+      (mlp): GlmMoeDsaMoE(
+        (experts): GlmMoeDsaExperts(
+          (act_fn): SiLUActivation()
+        )
+        (gate): GlmMoeDsaTopkRouter()
+        (shared_experts): GlmMoeDsaMLP(
+          (gate_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (up_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (down_proj): Linear(in_features=2048, out_features=6144, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+      (post_attention_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+    )
+    (66): GlmMoeDsaDecoderLayer(
+      (self_attn): GlmMoeDsaAttention(
+        (q_a_proj): Linear(in_features=6144, out_features=2048, bias=False)
+        (q_a_layernorm): GlmMoeDsaRMSNorm((2048,), eps=1e-06)
+        (q_b_proj): Linear(in_features=2048, out_features=16384, bias=False)
+        (kv_a_proj_with_mqa): Linear(in_features=6144, out_features=576, bias=False)
+        (kv_a_layernorm): GlmMoeDsaRMSNorm((512,), eps=1e-06)
+        (kv_b_proj): Linear(in_features=512, out_features=28672, bias=False)
+        (o_proj): Linear(in_features=16384, out_features=6144, bias=False)
+        (indexer): GlmMoeDsaIndexer(
+          (wq_b): Linear(in_features=2048, out_features=4096, bias=False)
+          (wk): Linear(in_features=6144, out_features=128, bias=False)
+          (k_norm): LayerNorm((128,), eps=1e-06, elementwise_affine=True, bias=True)
+          (weights_proj): Linear(in_features=6144, out_features=32, bias=False)
+        )
+      )
+      (mlp): GlmMoeDsaMoE(
+        (experts): GlmMoeDsaExperts(
+          (act_fn): SiLUActivation()
+        )
+        (gate): GlmMoeDsaTopkRouter()
+        (shared_experts): GlmMoeDsaMLP(
+          (gate_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (up_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (down_proj): Linear(in_features=2048, out_features=6144, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+      (post_attention_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+    )
+    (67-69): 3 x GlmMoeDsaDecoderLayer(
+      (self_attn): GlmMoeDsaAttention(
+        (q_a_proj): Linear(in_features=6144, out_features=2048, bias=False)
+        (q_a_layernorm): GlmMoeDsaRMSNorm((2048,), eps=1e-06)
+        (q_b_proj): Linear(in_features=2048, out_features=16384, bias=False)
+        (kv_a_proj_with_mqa): Linear(in_features=6144, out_features=576, bias=False)
+        (kv_a_layernorm): GlmMoeDsaRMSNorm((512,), eps=1e-06)
+        (kv_b_proj): Linear(in_features=512, out_features=28672, bias=False)
+        (o_proj): Linear(in_features=16384, out_features=6144, bias=False)
+      )
+      (mlp): GlmMoeDsaMoE(
+        (experts): GlmMoeDsaExperts(
+          (act_fn): SiLUActivation()
+        )
+        (gate): GlmMoeDsaTopkRouter()
+        (shared_experts): GlmMoeDsaMLP(
+          (gate_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (up_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (down_proj): Linear(in_features=2048, out_features=6144, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+      (post_attention_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+    )
+    (70): GlmMoeDsaDecoderLayer(
+      (self_attn): GlmMoeDsaAttention(
+        (q_a_proj): Linear(in_features=6144, out_features=2048, bias=False)
+        (q_a_layernorm): GlmMoeDsaRMSNorm((2048,), eps=1e-06)
+        (q_b_proj): Linear(in_features=2048, out_features=16384, bias=False)
+        (kv_a_proj_with_mqa): Linear(in_features=6144, out_features=576, bias=False)
+        (kv_a_layernorm): GlmMoeDsaRMSNorm((512,), eps=1e-06)
+        (kv_b_proj): Linear(in_features=512, out_features=28672, bias=False)
+        (o_proj): Linear(in_features=16384, out_features=6144, bias=False)
+        (indexer): GlmMoeDsaIndexer(
+          (wq_b): Linear(in_features=2048, out_features=4096, bias=False)
+          (wk): Linear(in_features=6144, out_features=128, bias=False)
+          (k_norm): LayerNorm((128,), eps=1e-06, elementwise_affine=True, bias=True)
+          (weights_proj): Linear(in_features=6144, out_features=32, bias=False)
+        )
+      )
+      (mlp): GlmMoeDsaMoE(
+        (experts): GlmMoeDsaExperts(
+          (act_fn): SiLUActivation()
+        )
+        (gate): GlmMoeDsaTopkRouter()
+        (shared_experts): GlmMoeDsaMLP(
+          (gate_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (up_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (down_proj): Linear(in_features=2048, out_features=6144, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+      (post_attention_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+    )
+    (71-73): 3 x GlmMoeDsaDecoderLayer(
+      (self_attn): GlmMoeDsaAttention(
+        (q_a_proj): Linear(in_features=6144, out_features=2048, bias=False)
+        (q_a_layernorm): GlmMoeDsaRMSNorm((2048,), eps=1e-06)
+        (q_b_proj): Linear(in_features=2048, out_features=16384, bias=False)
+        (kv_a_proj_with_mqa): Linear(in_features=6144, out_features=576, bias=False)
+        (kv_a_layernorm): GlmMoeDsaRMSNorm((512,), eps=1e-06)
+        (kv_b_proj): Linear(in_features=512, out_features=28672, bias=False)
+        (o_proj): Linear(in_features=16384, out_features=6144, bias=False)
+      )
+      (mlp): GlmMoeDsaMoE(
+        (experts): GlmMoeDsaExperts(
+          (act_fn): SiLUActivation()
+        )
+        (gate): GlmMoeDsaTopkRouter()
+        (shared_experts): GlmMoeDsaMLP(
+          (gate_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (up_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (down_proj): Linear(in_features=2048, out_features=6144, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+      (post_attention_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+    )
+    (74): GlmMoeDsaDecoderLayer(
+      (self_attn): GlmMoeDsaAttention(
+        (q_a_proj): Linear(in_features=6144, out_features=2048, bias=False)
+        (q_a_layernorm): GlmMoeDsaRMSNorm((2048,), eps=1e-06)
+        (q_b_proj): Linear(in_features=2048, out_features=16384, bias=False)
+        (kv_a_proj_with_mqa): Linear(in_features=6144, out_features=576, bias=False)
+        (kv_a_layernorm): GlmMoeDsaRMSNorm((512,), eps=1e-06)
+        (kv_b_proj): Linear(in_features=512, out_features=28672, bias=False)
+        (o_proj): Linear(in_features=16384, out_features=6144, bias=False)
+        (indexer): GlmMoeDsaIndexer(
+          (wq_b): Linear(in_features=2048, out_features=4096, bias=False)
+          (wk): Linear(in_features=6144, out_features=128, bias=False)
+          (k_norm): LayerNorm((128,), eps=1e-06, elementwise_affine=True, bias=True)
+          (weights_proj): Linear(in_features=6144, out_features=32, bias=False)
+        )
+      )
+      (mlp): GlmMoeDsaMoE(
+        (experts): GlmMoeDsaExperts(
+          (act_fn): SiLUActivation()
+        )
+        (gate): GlmMoeDsaTopkRouter()
+        (shared_experts): GlmMoeDsaMLP(
+          (gate_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (up_proj): Linear(in_features=6144, out_features=2048, bias=False)
+          (down_proj): Linear(in_features=2048, out_features=6144, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+      (post_attention_layernorm): GlmMoeDsaRMSNorm((6144,), eps=1e-05)
+    )
+    (75-77): 3 x GlmMoeDsaDecoderLayer(
+      (self_attn): GlmMoeDsaAttention(
+        (q_a_proj): Linear(in_features=6144, out_features=2048, bias=False)
+        (q_a_layernorm): GlmMoeDsaRMSNorm((2048,), eps=1e-06)
+        (q_b_proj): Linear(in_features=2048, out_features=16384, bias=False)
+        (kv_a_proj_with_mqa): Linear(in_features=6144, out_features=576, bias=False)
+        (kv_a_layernorm): GlmMoeDsaRMSNorm((512,), eps=1e-06)
+        (kv_b_proj): Linear(in_features=512, out_features=28672, bias=False)
+        (o_proj): Linear(in_features=16384, out_features=6144, bias=False)
+      )
+      (mlp): GlmMoeDsaMoE(
+        (experts): GlmMoeDsaExperts(
           (act_fn): SiLUActivation()
         )
         (gate): GlmMoeDsaTopkRouter()

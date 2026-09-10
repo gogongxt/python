@@ -162,7 +162,7 @@ Glm4vMoeConfig {
     "vocab_size": 151552
   },
   "tie_word_embeddings": false,
-  "transformers_version": "5.7.0",
+  "transformers_version": "5.16.1",
   "video_end_token_id": 151342,
   "video_start_token_id": 151341,
   "video_token_id": 151364,
@@ -222,7 +222,7 @@ Glm4vMoeModel(
     )
     (merger): Glm4vMoeVisionPatchMerger(
       (proj): Linear(in_features=4096, out_features=4096, bias=False)
-      (post_projection_norm): LayerNorm((4096,), eps=1e-05, elementwise_affine=True)
+      (post_projection_norm): LayerNorm((4096,), eps=1e-05, elementwise_affine=True, bias=True)
       (gate_proj): Linear(in_features=4096, out_features=10944, bias=False)
       (up_proj): Linear(in_features=4096, out_features=10944, bias=False)
       (down_proj): Linear(in_features=10944, out_features=4096, bias=False)
@@ -260,7 +260,7 @@ Glm4vMoeModel(
           (o_proj): Linear(in_features=12288, out_features=4096, bias=False)
         )
         (mlp): Glm4vMoeTextMoE(
-          (experts): Glm4vMoeTextNaiveMoe(
+          (experts): Glm4vMoeTextExperts(
             (act_fn): SiLUActivation()
           )
           (gate): Glm4vMoeTextTopkRouter()

@@ -161,7 +161,7 @@ DeepseekV3Config {
   "tie_word_embeddings": false,
   "topk_group": 1,
   "topk_method": "noaux_tc",
-  "transformers_version": "5.7.0",
+  "transformers_version": "5.16.1",
   "use_cache": true,
   "v_head_dim": 128,
   "vocab_size": 163840

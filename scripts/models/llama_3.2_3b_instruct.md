@@ -100,7 +100,7 @@ LlamaConfig {
     "rope_type": "llama3"
   },
   "tie_word_embeddings": true,
-  "transformers_version": "5.7.0",
+  "transformers_version": "5.16.1",
   "use_cache": true,
   "vocab_size": 128256
 }

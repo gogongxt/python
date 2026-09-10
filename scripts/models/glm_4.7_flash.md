@@ -168,7 +168,7 @@ Glm4MoeLiteConfig {
   "tie_word_embeddings": false,
   "topk_group": 1,
   "topk_method": "noaux_tc",
-  "transformers_version": "5.7.0",
+  "transformers_version": "5.16.1",
   "use_cache": true,
   "v_head_dim": 256,
   "vocab_size": 154880
@@ -216,7 +216,7 @@ Glm4MoeLiteModel(
         (o_proj): Linear(in_features=5120, out_features=2048, bias=False)
       )
       (mlp): Glm4MoeLiteMoE(
-        (experts): Glm4MoeLiteNaiveMoe(
+        (experts): Glm4MoeLiteExperts(
           (act_fn): SiLUActivation()
         )
         (gate): Glm4MoeLiteTopkRouter()

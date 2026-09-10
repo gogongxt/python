@@ -410,7 +410,7 @@ Qwen3MoeConfig {
   "router_aux_loss_coef": 0.001,
   "sliding_window": null,
   "tie_word_embeddings": false,
-  "transformers_version": "5.7.0",
+  "transformers_version": "5.16.1",
   "use_cache": true,
   "use_sliding_window": false,
   "vocab_size": 151936

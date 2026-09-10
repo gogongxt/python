@@ -230,7 +230,6 @@ Gemma4Config {
     "eos_token_id": 1,
     "expert_intermediate_size": null,
     "final_logit_softcapping": 30.0,
-    "global_head_dim": 512,
     "head_dim": 256,
     "hidden_activation": "gelu_pytorch_tanh",
     "hidden_size": 5376,
@@ -304,11 +303,52 @@ Gemma4Config {
     "moe_intermediate_size": null,
     "num_attention_heads": 32,
     "num_experts": null,
-    "num_global_key_value_heads": 4,
     "num_hidden_layers": 60,
     "num_key_value_heads": 16,
     "num_kv_shared_layers": 0,
     "pad_token_id": 0,
+    "per_layer_config": {
+      "05": {
+        "head_dim": 512,
+        "num_key_value_heads": 4
+      },
+      "11": {
+        "head_dim": 512,
+        "num_key_value_heads": 4
+      },
+      "17": {
+        "head_dim": 512,
+        "num_key_value_heads": 4
+      },
+      "23": {
+        "head_dim": 512,
+        "num_key_value_heads": 4
+      },
+      "29": {
+        "head_dim": 512,
+        "num_key_value_heads": 4
+      },
+      "35": {
+        "head_dim": 512,
+        "num_key_value_heads": 4
+      },
+      "41": {
+        "head_dim": 512,
+        "num_key_value_heads": 4
+      },
+      "47": {
+        "head_dim": 512,
+        "num_key_value_heads": 4
+      },
+      "53": {
+        "head_dim": 512,
+        "num_key_value_heads": 4
+      },
+      "59": {
+        "head_dim": 512,
+        "num_key_value_heads": 4
+      }
+    },
     "rms_norm_eps": 1e-06,
     "rope_parameters": {
       "full_attention": {
@@ -331,7 +371,7 @@ Gemma4Config {
     "vocab_size_per_layer_input": 262144
   },
   "tie_word_embeddings": true,
-  "transformers_version": "5.7.0",
+  "transformers_version": "5.16.1",
   "video_token_id": 258884,
   "vision_config": {
     "_name_or_path": "",

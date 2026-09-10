@@ -241,7 +241,7 @@ Qwen3_5MoeConfig {
     "vocab_size": 248320
   },
   "tie_word_embeddings": false,
-  "transformers_version": "5.7.0",
+  "transformers_version": "5.16.1",
   "video_token_id": 248057,
   "vision_config": {
     "deepstack_visual_indexes": [],
@@ -281,8 +281,8 @@ Qwen3_5MoeModel(
     (rotary_pos_emb): Qwen3_5MoeVisionRotaryEmbedding()
     (blocks): ModuleList(
       (0-26): 27 x Qwen3_5MoeVisionBlock(
-        (norm1): LayerNorm((1152,), eps=1e-06, elementwise_affine=True)
-        (norm2): LayerNorm((1152,), eps=1e-06, elementwise_affine=True)
+        (norm1): LayerNorm((1152,), eps=1e-06, elementwise_affine=True, bias=True)
+        (norm2): LayerNorm((1152,), eps=1e-06, elementwise_affine=True, bias=True)
         (attn): Qwen3_5MoeVisionAttention(
           (qkv): Linear(in_features=1152, out_features=3456, bias=True)
           (proj): Linear(in_features=1152, out_features=1152, bias=True)
@@ -295,7 +295,7 @@ Qwen3_5MoeModel(
       )
     )
     (merger): Qwen3_5MoeVisionPatchMerger(
-      (norm): LayerNorm((1152,), eps=1e-06, elementwise_affine=True)
+      (norm): LayerNorm((1152,), eps=1e-06, elementwise_affine=True, bias=True)
       (linear_fc1): Linear(in_features=4608, out_features=4608, bias=True)
       (act_fn): GELU(approximate='none')
       (linear_fc2): Linear(in_features=4608, out_features=2048, bias=True)
@@ -306,7 +306,6 @@ Qwen3_5MoeModel(
     (layers): ModuleList(
       (0-2): 3 x Qwen3_5MoeDecoderLayer(
         (linear_attn): Qwen3_5MoeGatedDeltaNet(
-          (act): SiLUActivation()
           (conv1d): Conv1d(8192, 8192, kernel_size=(4,), stride=(1,), padding=(3,), groups=8192, bias=False)
           (norm): Qwen3_5MoeRMSNormGated()
           (out_proj): Linear(in_features=4096, out_features=2048, bias=False)
@@ -358,7 +357,6 @@ Qwen3_5MoeModel(
       )
       (4-6): 3 x Qwen3_5MoeDecoderLayer(
         (linear_attn): Qwen3_5MoeGatedDeltaNet(
-          (act): SiLUActivation()
           (conv1d): Conv1d(8192, 8192, kernel_size=(4,), stride=(1,), padding=(3,), groups=8192, bias=False)
           (norm): Qwen3_5MoeRMSNormGated()
           (out_proj): Linear(in_features=4096, out_features=2048, bias=False)
@@ -410,7 +408,6 @@ Qwen3_5MoeModel(
       )
       (8-10): 3 x Qwen3_5MoeDecoderLayer(
         (linear_attn): Qwen3_5MoeGatedDeltaNet(
-          (act): SiLUActivation()
           (conv1d): Conv1d(8192, 8192, kernel_size=(4,), stride=(1,), padding=(3,), groups=8192, bias=False)
           (norm): Qwen3_5MoeRMSNormGated()
           (out_proj): Linear(in_features=4096, out_features=2048, bias=False)
@@ -462,7 +459,6 @@ Qwen3_5MoeModel(
       )
       (12-14): 3 x Qwen3_5MoeDecoderLayer(
         (linear_attn): Qwen3_5MoeGatedDeltaNet(
-          (act): SiLUActivation()
           (conv1d): Conv1d(8192, 8192, kernel_size=(4,), stride=(1,), padding=(3,), groups=8192, bias=False)
           (norm): Qwen3_5MoeRMSNormGated()
           (out_proj): Linear(in_features=4096, out_features=2048, bias=False)
@@ -514,7 +510,6 @@ Qwen3_5MoeModel(
       )
       (16-18): 3 x Qwen3_5MoeDecoderLayer(
         (linear_attn): Qwen3_5MoeGatedDeltaNet(
-          (act): SiLUActivation()
           (conv1d): Conv1d(8192, 8192, kernel_size=(4,), stride=(1,), padding=(3,), groups=8192, bias=False)
           (norm): Qwen3_5MoeRMSNormGated()
           (out_proj): Linear(in_features=4096, out_features=2048, bias=False)
@@ -566,7 +561,6 @@ Qwen3_5MoeModel(
       )
       (20-22): 3 x Qwen3_5MoeDecoderLayer(
         (linear_attn): Qwen3_5MoeGatedDeltaNet(
-          (act): SiLUActivation()
           (conv1d): Conv1d(8192, 8192, kernel_size=(4,), stride=(1,), padding=(3,), groups=8192, bias=False)
           (norm): Qwen3_5MoeRMSNormGated()
           (out_proj): Linear(in_features=4096, out_features=2048, bias=False)
@@ -618,7 +612,6 @@ Qwen3_5MoeModel(
       )
       (24-26): 3 x Qwen3_5MoeDecoderLayer(
         (linear_attn): Qwen3_5MoeGatedDeltaNet(
-          (act): SiLUActivation()
           (conv1d): Conv1d(8192, 8192, kernel_size=(4,), stride=(1,), padding=(3,), groups=8192, bias=False)
           (norm): Qwen3_5MoeRMSNormGated()
           (out_proj): Linear(in_features=4096, out_features=2048, bias=False)
@@ -670,7 +663,6 @@ Qwen3_5MoeModel(
       )
       (28-30): 3 x Qwen3_5MoeDecoderLayer(
         (linear_attn): Qwen3_5MoeGatedDeltaNet(
-          (act): SiLUActivation()
           (conv1d): Conv1d(8192, 8192, kernel_size=(4,), stride=(1,), padding=(3,), groups=8192, bias=False)
           (norm): Qwen3_5MoeRMSNormGated()
           (out_proj): Linear(in_features=4096, out_features=2048, bias=False)
@@ -722,7 +714,6 @@ Qwen3_5MoeModel(
       )
       (32-34): 3 x Qwen3_5MoeDecoderLayer(
         (linear_attn): Qwen3_5MoeGatedDeltaNet(
-          (act): SiLUActivation()
           (conv1d): Conv1d(8192, 8192, kernel_size=(4,), stride=(1,), padding=(3,), groups=8192, bias=False)
           (norm): Qwen3_5MoeRMSNormGated()
           (out_proj): Linear(in_features=4096, out_features=2048, bias=False)
@@ -774,7 +765,6 @@ Qwen3_5MoeModel(
       )
       (36-38): 3 x Qwen3_5MoeDecoderLayer(
         (linear_attn): Qwen3_5MoeGatedDeltaNet(
-          (act): SiLUActivation()
           (conv1d): Conv1d(8192, 8192, kernel_size=(4,), stride=(1,), padding=(3,), groups=8192, bias=False)
           (norm): Qwen3_5MoeRMSNormGated()
           (out_proj): Linear(in_features=4096, out_features=2048, bias=False)

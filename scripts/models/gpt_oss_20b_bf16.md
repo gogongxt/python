@@ -157,7 +157,7 @@ GptOssConfig {
   "sliding_window": 128,
   "swiglu_limit": 7.0,
   "tie_word_embeddings": false,
-  "transformers_version": "5.7.0",
+  "transformers_version": "5.16.1",
   "use_cache": true,
   "vocab_size": 201088
 }

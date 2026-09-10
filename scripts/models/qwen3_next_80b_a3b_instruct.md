@@ -160,7 +160,7 @@ Qwen3NextConfig {
   "router_aux_loss_coef": 0.001,
   "shared_expert_intermediate_size": 512,
   "tie_word_embeddings": false,
-  "transformers_version": "5.7.0",
+  "transformers_version": "5.16.1",
   "use_cache": true,
   "use_sliding_window": false,
   "vocab_size": 151936
@@ -180,7 +180,6 @@ Qwen3NextModel(
   (layers): ModuleList(
     (0-2): 3 x Qwen3NextDecoderLayer(
       (linear_attn): Qwen3NextGatedDeltaNet(
-        (act): SiLUActivation()
         (conv1d): Conv1d(8192, 8192, kernel_size=(4,), stride=(1,), padding=(3,), groups=8192, bias=False)
         (in_proj_qkvz): Linear(in_features=2048, out_features=12288, bias=False)
         (in_proj_ba): Linear(in_features=2048, out_features=64, bias=False)
@@ -230,7 +229,6 @@ Qwen3NextModel(
     )
     (4-6): 3 x Qwen3NextDecoderLayer(
       (linear_attn): Qwen3NextGatedDeltaNet(
-        (act): SiLUActivation()
         (conv1d): Conv1d(8192, 8192, kernel_size=(4,), stride=(1,), padding=(3,), groups=8192, bias=False)
         (in_proj_qkvz): Linear(in_features=2048, out_features=12288, bias=False)
         (in_proj_ba): Linear(in_features=2048, out_features=64, bias=False)
@@ -280,7 +278,6 @@ Qwen3NextModel(
     )
     (8-10): 3 x Qwen3NextDecoderLayer(
       (linear_attn): Qwen3NextGatedDeltaNet(
-        (act): SiLUActivation()
         (conv1d): Conv1d(8192, 8192, kernel_size=(4,), stride=(1,), padding=(3,), groups=8192, bias=False)
         (in_proj_qkvz): Linear(in_features=2048, out_features=12288, bias=False)
         (in_proj_ba): Linear(in_features=2048, out_features=64, bias=False)
@@ -330,7 +327,6 @@ Qwen3NextModel(
     )
     (12-14): 3 x Qwen3NextDecoderLayer(
       (linear_attn): Qwen3NextGatedDeltaNet(
-        (act): SiLUActivation()
         (conv1d): Conv1d(8192, 8192, kernel_size=(4,), stride=(1,), padding=(3,), groups=8192, bias=False)
         (in_proj_qkvz): Linear(in_features=2048, out_features=12288, bias=False)
         (in_proj_ba): Linear(in_features=2048, out_features=64, bias=False)
@@ -380,7 +376,6 @@ Qwen3NextModel(
     )
     (16-18): 3 x Qwen3NextDecoderLayer(
       (linear_attn): Qwen3NextGatedDeltaNet(
-        (act): SiLUActivation()
         (conv1d): Conv1d(8192, 8192, kernel_size=(4,), stride=(1,), padding=(3,), groups=8192, bias=False)
         (in_proj_qkvz): Linear(in_features=2048, out_features=12288, bias=False)
         (in_proj_ba): Linear(in_features=2048, out_features=64, bias=False)
@@ -430,7 +425,6 @@ Qwen3NextModel(
     )
     (20-22): 3 x Qwen3NextDecoderLayer(
       (linear_attn): Qwen3NextGatedDeltaNet(
-        (act): SiLUActivation()
         (conv1d): Conv1d(8192, 8192, kernel_size=(4,), stride=(1,), padding=(3,), groups=8192, bias=False)
         (in_proj_qkvz): Linear(in_features=2048, out_features=12288, bias=False)
         (in_proj_ba): Linear(in_features=2048, out_features=64, bias=False)
@@ -480,7 +474,6 @@ Qwen3NextModel(
     )
     (24-26): 3 x Qwen3NextDecoderLayer(
       (linear_attn): Qwen3NextGatedDeltaNet(
-        (act): SiLUActivation()
         (conv1d): Conv1d(8192, 8192, kernel_size=(4,), stride=(1,), padding=(3,), groups=8192, bias=False)
         (in_proj_qkvz): Linear(in_features=2048, out_features=12288, bias=False)
         (in_proj_ba): Linear(in_features=2048, out_features=64, bias=False)
@@ -530,7 +523,6 @@ Qwen3NextModel(
     )
     (28-30): 3 x Qwen3NextDecoderLayer(
       (linear_attn): Qwen3NextGatedDeltaNet(
-        (act): SiLUActivation()
         (conv1d): Conv1d(8192, 8192, kernel_size=(4,), stride=(1,), padding=(3,), groups=8192, bias=False)
         (in_proj_qkvz): Linear(in_features=2048, out_features=12288, bias=False)
         (in_proj_ba): Linear(in_features=2048, out_features=64, bias=False)
@@ -580,7 +572,6 @@ Qwen3NextModel(
     )
     (32-34): 3 x Qwen3NextDecoderLayer(
       (linear_attn): Qwen3NextGatedDeltaNet(
-        (act): SiLUActivation()
         (conv1d): Conv1d(8192, 8192, kernel_size=(4,), stride=(1,), padding=(3,), groups=8192, bias=False)
         (in_proj_qkvz): Linear(in_features=2048, out_features=12288, bias=False)
         (in_proj_ba): Linear(in_features=2048, out_features=64, bias=False)
@@ -630,7 +621,6 @@ Qwen3NextModel(
     )
     (36-38): 3 x Qwen3NextDecoderLayer(
       (linear_attn): Qwen3NextGatedDeltaNet(
-        (act): SiLUActivation()
         (conv1d): Conv1d(8192, 8192, kernel_size=(4,), stride=(1,), padding=(3,), groups=8192, bias=False)
         (in_proj_qkvz): Linear(in_features=2048, out_features=12288, bias=False)
         (in_proj_ba): Linear(in_features=2048, out_features=64, bias=False)
@@ -680,7 +670,6 @@ Qwen3NextModel(
     )
     (40-42): 3 x Qwen3NextDecoderLayer(
       (linear_attn): Qwen3NextGatedDeltaNet(
-        (act): SiLUActivation()
         (conv1d): Conv1d(8192, 8192, kernel_size=(4,), stride=(1,), padding=(3,), groups=8192, bias=False)
         (in_proj_qkvz): Linear(in_features=2048, out_features=12288, bias=False)
         (in_proj_ba): Linear(in_features=2048, out_features=64, bias=False)
@@ -730,7 +719,6 @@ Qwen3NextModel(
     )
     (44-46): 3 x Qwen3NextDecoderLayer(
       (linear_attn): Qwen3NextGatedDeltaNet(
-        (act): SiLUActivation()
         (conv1d): Conv1d(8192, 8192, kernel_size=(4,), stride=(1,), padding=(3,), groups=8192, bias=False)
         (in_proj_qkvz): Linear(in_features=2048, out_features=12288, bias=False)
         (in_proj_ba): Linear(in_features=2048, out_features=64, bias=False)

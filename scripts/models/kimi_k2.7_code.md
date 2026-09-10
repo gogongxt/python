@@ -397,7 +397,7 @@ KimiK25Config {
     "vocab_size": 163840
   },
   "tie_word_embeddings": false,
-  "transformers_version": "5.12.1",
+  "transformers_version": "5.16.1",
   "use_unified_vision_chunk": true,
   "video_placeholder": "<|kimi_k25_video_placeholder|>",
   "vision_config": {
@@ -431,7 +431,94 @@ KimiK25Config {
 
 # 模型结构
 
-**模型类**: `KimiK25Config` (当前 transformers 版本不支持实例化)
+**模型类**: `Kimi_K25Model`
+
+```
+Kimi_K25Model(
+  (vision_tower): Kimi_K25VisionModel(
+    (patch_embed): Kimi_K25VisionPatchEmbed(
+      (proj): Conv2d(3, 1152, kernel_size=(14, 14), stride=(14, 14))
+      (pos_emb): Kimi_K25VisionPositionEmbeddings()
+    )
+    (rotary_emb): Kimi_K25VisionRotaryEmbedding()
+    (layers): ModuleList(
+      (0-26): 27 x Kimi_K25VisionEncoderLayer(
+        (norm1): LayerNorm((1152,), eps=1e-05, elementwise_affine=True, bias=True)
+        (norm2): LayerNorm((1152,), eps=1e-05, elementwise_affine=True, bias=True)
+        (attn): Kimi_K25VisionAttention(
+          (proj): Linear(in_features=1152, out_features=1152, bias=True)
+          (q_proj): Linear(in_features=1152, out_features=1152, bias=True)
+          (k_proj): Linear(in_features=1152, out_features=1152, bias=True)
+          (v_proj): Linear(in_features=1152, out_features=1152, bias=True)
+        )
+        (mlp): Kimi_K25VisionMLP(
+          (fc1): Linear(in_features=1152, out_features=4304, bias=True)
+          (act): GELUTanh()
+          (fc2): Linear(in_features=4304, out_features=1152, bias=True)
+        )
+      )
+    )
+    (final_layernorm): LayerNorm((1152,), eps=1e-05, elementwise_affine=True, bias=True)
+  )
+  (language_model): DeepseekV3Model(
+    (embed_tokens): Embedding(163840, 7168, padding_idx=163839)
+    (layers): ModuleList(
+      (0): DeepseekV3DecoderLayer(
+        (self_attn): DeepseekV3Attention(
+          (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+          (q_a_layernorm): DeepseekV3RMSNorm((1536,), eps=1e-06)
+          (q_b_proj): Linear(in_features=1536, out_features=12288, bias=False)
+          (kv_a_proj_with_mqa): Linear(in_features=7168, out_features=576, bias=False)
+          (kv_a_layernorm): DeepseekV3RMSNorm((512,), eps=1e-06)
+          (kv_b_proj): Linear(in_features=512, out_features=16384, bias=False)
+          (o_proj): Linear(in_features=8192, out_features=7168, bias=False)
+        )
+        (mlp): DeepseekV3MLP(
+          (gate_proj): Linear(in_features=7168, out_features=18432, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=18432, bias=False)
+          (down_proj): Linear(in_features=18432, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+        (input_layernorm): DeepseekV3RMSNorm((7168,), eps=1e-05)
+        (post_attention_layernorm): DeepseekV3RMSNorm((7168,), eps=1e-05)
+      )
+      (1-60): 60 x DeepseekV3DecoderLayer(
+        (self_attn): DeepseekV3Attention(
+          (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+          (q_a_layernorm): DeepseekV3RMSNorm((1536,), eps=1e-06)
+          (q_b_proj): Linear(in_features=1536, out_features=12288, bias=False)
+          (kv_a_proj_with_mqa): Linear(in_features=7168, out_features=576, bias=False)
+          (kv_a_layernorm): DeepseekV3RMSNorm((512,), eps=1e-06)
+          (kv_b_proj): Linear(in_features=512, out_features=16384, bias=False)
+          (o_proj): Linear(in_features=8192, out_features=7168, bias=False)
+        )
+        (mlp): DeepseekV3MoE(
+          (experts): DeepseekV3Experts(
+            (act_fn): SiLUActivation()
+          )
+          (gate): DeepseekV3TopkRouter()
+          (shared_experts): DeepseekV3MLP(
+            (gate_proj): Linear(in_features=7168, out_features=2048, bias=False)
+            (up_proj): Linear(in_features=7168, out_features=2048, bias=False)
+            (down_proj): Linear(in_features=2048, out_features=7168, bias=False)
+            (act_fn): SiLUActivation()
+          )
+        )
+        (input_layernorm): DeepseekV3RMSNorm((7168,), eps=1e-05)
+        (post_attention_layernorm): DeepseekV3RMSNorm((7168,), eps=1e-05)
+      )
+    )
+    (norm): DeepseekV3RMSNorm((7168,), eps=1e-05)
+    (rotary_emb): DeepseekV3RotaryEmbedding()
+  )
+  (mm_projector): Kimi_K25MultimodalProjection(
+    (pre_norm): LayerNorm((1152,), eps=1e-05, elementwise_affine=True, bias=True)
+    (in_proj): Linear(in_features=4608, out_features=4608, bias=True)
+    (act): GELU(approximate='none')
+    (out_proj): Linear(in_features=4608, out_features=7168, bias=True)
+  )
+)
+```
 
 # 权重统计
 

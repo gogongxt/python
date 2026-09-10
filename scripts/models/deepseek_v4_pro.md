@@ -82,15 +82,2947 @@
 
 <details><summary>Transformers 配置</summary>
 
-**错误**: Transformers 解析配置失败 - `The checkpoint you are trying to load has model type `deepseek_v4` but Transformers does not recognize this architecture. This could be because of an issue with the checkpoint, or because your version of Transformers is out of date.
+- **模型类型**: `DeepseekV4Config`
+- **数据类型**: `torch.bfloat16`
+- **隐藏层大小**: 7168
+- **层数**: 61
+- **注意力头数**: 128
+- **词表大小**: 129280
+- **中间层大小**: 3072
 
-You can update Transformers with the command `pip install --upgrade transformers`. If this does not work, and the checkpoint is very new, then there may not be a release version that supports this model yet. In this case, you can get the most up-to-date code by installing Transformers from source with the command `pip install git+https://github.com/huggingface/transformers.git``
+```
+DeepseekV4Config {
+  "architectures": [
+    "DeepseekV4ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 0,
+  "compress_rates": {
+    "compressed_sparse_attention": 4,
+    "heavily_compressed_attention": 128
+  },
+  "compress_rope_theta": 160000,
+  "dtype": "bfloat16",
+  "eos_token_id": 1,
+  "hc_eps": 1e-06,
+  "hc_mult": 4,
+  "hc_sinkhorn_iters": 20,
+  "head_dim": 512,
+  "hidden_act": "silu",
+  "hidden_size": 7168,
+  "index_head_dim": 128,
+  "index_n_heads": 64,
+  "index_topk": 1024,
+  "initializer_range": 0.02,
+  "layer_types": [
+    "heavily_compressed_attention",
+    "heavily_compressed_attention",
+    "compressed_sparse_attention",
+    "heavily_compressed_attention",
+    "compressed_sparse_attention",
+    "heavily_compressed_attention",
+    "compressed_sparse_attention",
+    "heavily_compressed_attention",
+    "compressed_sparse_attention",
+    "heavily_compressed_attention",
+    "compressed_sparse_attention",
+    "heavily_compressed_attention",
+    "compressed_sparse_attention",
+    "heavily_compressed_attention",
+    "compressed_sparse_attention",
+    "heavily_compressed_attention",
+    "compressed_sparse_attention",
+    "heavily_compressed_attention",
+    "compressed_sparse_attention",
+    "heavily_compressed_attention",
+    "compressed_sparse_attention",
+    "heavily_compressed_attention",
+    "compressed_sparse_attention",
+    "heavily_compressed_attention",
+    "compressed_sparse_attention",
+    "heavily_compressed_attention",
+    "compressed_sparse_attention",
+    "heavily_compressed_attention",
+    "compressed_sparse_attention",
+    "heavily_compressed_attention",
+    "compressed_sparse_attention",
+    "heavily_compressed_attention",
+    "compressed_sparse_attention",
+    "heavily_compressed_attention",
+    "compressed_sparse_attention",
+    "heavily_compressed_attention",
+    "compressed_sparse_attention",
+    "heavily_compressed_attention",
+    "compressed_sparse_attention",
+    "heavily_compressed_attention",
+    "compressed_sparse_attention",
+    "heavily_compressed_attention",
+    "compressed_sparse_attention",
+    "heavily_compressed_attention",
+    "compressed_sparse_attention",
+    "heavily_compressed_attention",
+    "compressed_sparse_attention",
+    "heavily_compressed_attention",
+    "compressed_sparse_attention",
+    "heavily_compressed_attention",
+    "compressed_sparse_attention",
+    "heavily_compressed_attention",
+    "compressed_sparse_attention",
+    "heavily_compressed_attention",
+    "compressed_sparse_attention",
+    "heavily_compressed_attention",
+    "compressed_sparse_attention",
+    "heavily_compressed_attention",
+    "compressed_sparse_attention",
+    "heavily_compressed_attention",
+    "compressed_sparse_attention"
+  ],
+  "max_position_embeddings": 1048576,
+  "mlp_bias": false,
+  "mlp_layer_types": [
+    "hash_moe",
+    "hash_moe",
+    "hash_moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe",
+    "moe"
+  ],
+  "model_type": "deepseek_v4",
+  "moe_intermediate_size": 3072,
+  "n_routed_experts": 384,
+  "n_shared_experts": 1,
+  "norm_topk_prob": true,
+  "num_attention_heads": 128,
+  "num_experts_per_tok": 6,
+  "num_hidden_layers": 61,
+  "num_key_value_heads": 1,
+  "num_nextn_predict_layers": 1,
+  "o_groups": 16,
+  "o_lora_rank": 1024,
+  "output_router_logits": false,
+  "pad_token_id": null,
+  "partial_rotary_factor": 0.125,
+  "q_lora_rank": 1536,
+  "qk_rope_head_dim": 64,
+  "quantization_config": {
+    "activation_scheme": "dynamic",
+    "fmt": "e4m3",
+    "quant_method": "fp8",
+    "scale_fmt": "ue8m0",
+    "weight_block_size": [
+      128,
+      128
+    ]
+  },
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "compress": {
+      "attention_factor": 1.0,
+      "beta_fast": 32,
+      "beta_slow": 1,
+      "factor": 16,
+      "original_max_position_embeddings": 65536,
+      "partial_rotary_factor": 0.125,
+      "rope_theta": 160000,
+      "rope_type": "yarn",
+      "type": "yarn"
+    },
+    "main": {
+      "partial_rotary_factor": 0.125,
+      "rope_theta": 10000,
+      "rope_type": "default"
+    }
+  },
+  "rope_theta": 10000,
+  "routed_scaling_factor": 2.5,
+  "router_aux_loss_coef": 0.001,
+  "router_jitter_noise": 0.0,
+  "scoring_func": "sqrtsoftplus",
+  "sliding_window": 128,
+  "swiglu_limit": 10.0,
+  "tie_word_embeddings": false,
+  "topk_method": "noaux_tc",
+  "transformers_version": "5.16.1",
+  "use_cache": true,
+  "vocab_size": 129280
+}
+
+```
 
 </details>
 
 # 模型结构
 
-**错误**: 解析模型结构失败
+**模型类**: `DeepseekV4Model`
+
+```
+DeepseekV4Model(
+  (embed_tokens): Embedding(129280, 7168)
+  (layers): ModuleList(
+    (0-1): 2 x DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4HCACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4HashRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (2): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4CSACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+          (indexer): DeepseekV4Indexer(
+            (kv_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (gate_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (kv_norm): DeepseekV4RMSNorm((128,), eps=1e-06)
+            (q_b_proj): Linear(in_features=1536, out_features=8192, bias=False)
+            (rotary_emb): DeepseekV4RotaryEmbedding()
+            (scorer): DeepseekV4IndexerScorer(
+              (weights_proj): Linear(in_features=7168, out_features=64, bias=False)
+            )
+          )
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4HashRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (3): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4HCACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (4): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4CSACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+          (indexer): DeepseekV4Indexer(
+            (kv_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (gate_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (kv_norm): DeepseekV4RMSNorm((128,), eps=1e-06)
+            (q_b_proj): Linear(in_features=1536, out_features=8192, bias=False)
+            (rotary_emb): DeepseekV4RotaryEmbedding()
+            (scorer): DeepseekV4IndexerScorer(
+              (weights_proj): Linear(in_features=7168, out_features=64, bias=False)
+            )
+          )
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (5): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4HCACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (6): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4CSACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+          (indexer): DeepseekV4Indexer(
+            (kv_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (gate_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (kv_norm): DeepseekV4RMSNorm((128,), eps=1e-06)
+            (q_b_proj): Linear(in_features=1536, out_features=8192, bias=False)
+            (rotary_emb): DeepseekV4RotaryEmbedding()
+            (scorer): DeepseekV4IndexerScorer(
+              (weights_proj): Linear(in_features=7168, out_features=64, bias=False)
+            )
+          )
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (7): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4HCACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (8): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4CSACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+          (indexer): DeepseekV4Indexer(
+            (kv_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (gate_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (kv_norm): DeepseekV4RMSNorm((128,), eps=1e-06)
+            (q_b_proj): Linear(in_features=1536, out_features=8192, bias=False)
+            (rotary_emb): DeepseekV4RotaryEmbedding()
+            (scorer): DeepseekV4IndexerScorer(
+              (weights_proj): Linear(in_features=7168, out_features=64, bias=False)
+            )
+          )
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (9): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4HCACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (10): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4CSACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+          (indexer): DeepseekV4Indexer(
+            (kv_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (gate_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (kv_norm): DeepseekV4RMSNorm((128,), eps=1e-06)
+            (q_b_proj): Linear(in_features=1536, out_features=8192, bias=False)
+            (rotary_emb): DeepseekV4RotaryEmbedding()
+            (scorer): DeepseekV4IndexerScorer(
+              (weights_proj): Linear(in_features=7168, out_features=64, bias=False)
+            )
+          )
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (11): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4HCACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (12): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4CSACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+          (indexer): DeepseekV4Indexer(
+            (kv_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (gate_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (kv_norm): DeepseekV4RMSNorm((128,), eps=1e-06)
+            (q_b_proj): Linear(in_features=1536, out_features=8192, bias=False)
+            (rotary_emb): DeepseekV4RotaryEmbedding()
+            (scorer): DeepseekV4IndexerScorer(
+              (weights_proj): Linear(in_features=7168, out_features=64, bias=False)
+            )
+          )
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (13): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4HCACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (14): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4CSACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+          (indexer): DeepseekV4Indexer(
+            (kv_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (gate_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (kv_norm): DeepseekV4RMSNorm((128,), eps=1e-06)
+            (q_b_proj): Linear(in_features=1536, out_features=8192, bias=False)
+            (rotary_emb): DeepseekV4RotaryEmbedding()
+            (scorer): DeepseekV4IndexerScorer(
+              (weights_proj): Linear(in_features=7168, out_features=64, bias=False)
+            )
+          )
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (15): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4HCACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (16): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4CSACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+          (indexer): DeepseekV4Indexer(
+            (kv_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (gate_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (kv_norm): DeepseekV4RMSNorm((128,), eps=1e-06)
+            (q_b_proj): Linear(in_features=1536, out_features=8192, bias=False)
+            (rotary_emb): DeepseekV4RotaryEmbedding()
+            (scorer): DeepseekV4IndexerScorer(
+              (weights_proj): Linear(in_features=7168, out_features=64, bias=False)
+            )
+          )
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (17): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4HCACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (18): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4CSACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+          (indexer): DeepseekV4Indexer(
+            (kv_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (gate_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (kv_norm): DeepseekV4RMSNorm((128,), eps=1e-06)
+            (q_b_proj): Linear(in_features=1536, out_features=8192, bias=False)
+            (rotary_emb): DeepseekV4RotaryEmbedding()
+            (scorer): DeepseekV4IndexerScorer(
+              (weights_proj): Linear(in_features=7168, out_features=64, bias=False)
+            )
+          )
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (19): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4HCACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (20): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4CSACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+          (indexer): DeepseekV4Indexer(
+            (kv_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (gate_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (kv_norm): DeepseekV4RMSNorm((128,), eps=1e-06)
+            (q_b_proj): Linear(in_features=1536, out_features=8192, bias=False)
+            (rotary_emb): DeepseekV4RotaryEmbedding()
+            (scorer): DeepseekV4IndexerScorer(
+              (weights_proj): Linear(in_features=7168, out_features=64, bias=False)
+            )
+          )
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (21): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4HCACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (22): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4CSACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+          (indexer): DeepseekV4Indexer(
+            (kv_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (gate_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (kv_norm): DeepseekV4RMSNorm((128,), eps=1e-06)
+            (q_b_proj): Linear(in_features=1536, out_features=8192, bias=False)
+            (rotary_emb): DeepseekV4RotaryEmbedding()
+            (scorer): DeepseekV4IndexerScorer(
+              (weights_proj): Linear(in_features=7168, out_features=64, bias=False)
+            )
+          )
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (23): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4HCACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (24): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4CSACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+          (indexer): DeepseekV4Indexer(
+            (kv_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (gate_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (kv_norm): DeepseekV4RMSNorm((128,), eps=1e-06)
+            (q_b_proj): Linear(in_features=1536, out_features=8192, bias=False)
+            (rotary_emb): DeepseekV4RotaryEmbedding()
+            (scorer): DeepseekV4IndexerScorer(
+              (weights_proj): Linear(in_features=7168, out_features=64, bias=False)
+            )
+          )
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (25): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4HCACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (26): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4CSACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+          (indexer): DeepseekV4Indexer(
+            (kv_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (gate_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (kv_norm): DeepseekV4RMSNorm((128,), eps=1e-06)
+            (q_b_proj): Linear(in_features=1536, out_features=8192, bias=False)
+            (rotary_emb): DeepseekV4RotaryEmbedding()
+            (scorer): DeepseekV4IndexerScorer(
+              (weights_proj): Linear(in_features=7168, out_features=64, bias=False)
+            )
+          )
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (27): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4HCACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (28): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4CSACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+          (indexer): DeepseekV4Indexer(
+            (kv_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (gate_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (kv_norm): DeepseekV4RMSNorm((128,), eps=1e-06)
+            (q_b_proj): Linear(in_features=1536, out_features=8192, bias=False)
+            (rotary_emb): DeepseekV4RotaryEmbedding()
+            (scorer): DeepseekV4IndexerScorer(
+              (weights_proj): Linear(in_features=7168, out_features=64, bias=False)
+            )
+          )
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (29): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4HCACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (30): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4CSACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+          (indexer): DeepseekV4Indexer(
+            (kv_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (gate_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (kv_norm): DeepseekV4RMSNorm((128,), eps=1e-06)
+            (q_b_proj): Linear(in_features=1536, out_features=8192, bias=False)
+            (rotary_emb): DeepseekV4RotaryEmbedding()
+            (scorer): DeepseekV4IndexerScorer(
+              (weights_proj): Linear(in_features=7168, out_features=64, bias=False)
+            )
+          )
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (31): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4HCACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (32): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4CSACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+          (indexer): DeepseekV4Indexer(
+            (kv_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (gate_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (kv_norm): DeepseekV4RMSNorm((128,), eps=1e-06)
+            (q_b_proj): Linear(in_features=1536, out_features=8192, bias=False)
+            (rotary_emb): DeepseekV4RotaryEmbedding()
+            (scorer): DeepseekV4IndexerScorer(
+              (weights_proj): Linear(in_features=7168, out_features=64, bias=False)
+            )
+          )
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (33): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4HCACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (34): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4CSACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+          (indexer): DeepseekV4Indexer(
+            (kv_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (gate_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (kv_norm): DeepseekV4RMSNorm((128,), eps=1e-06)
+            (q_b_proj): Linear(in_features=1536, out_features=8192, bias=False)
+            (rotary_emb): DeepseekV4RotaryEmbedding()
+            (scorer): DeepseekV4IndexerScorer(
+              (weights_proj): Linear(in_features=7168, out_features=64, bias=False)
+            )
+          )
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (35): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4HCACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (36): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4CSACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+          (indexer): DeepseekV4Indexer(
+            (kv_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (gate_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (kv_norm): DeepseekV4RMSNorm((128,), eps=1e-06)
+            (q_b_proj): Linear(in_features=1536, out_features=8192, bias=False)
+            (rotary_emb): DeepseekV4RotaryEmbedding()
+            (scorer): DeepseekV4IndexerScorer(
+              (weights_proj): Linear(in_features=7168, out_features=64, bias=False)
+            )
+          )
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (37): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4HCACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (38): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4CSACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+          (indexer): DeepseekV4Indexer(
+            (kv_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (gate_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (kv_norm): DeepseekV4RMSNorm((128,), eps=1e-06)
+            (q_b_proj): Linear(in_features=1536, out_features=8192, bias=False)
+            (rotary_emb): DeepseekV4RotaryEmbedding()
+            (scorer): DeepseekV4IndexerScorer(
+              (weights_proj): Linear(in_features=7168, out_features=64, bias=False)
+            )
+          )
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (39): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4HCACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (40): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4CSACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+          (indexer): DeepseekV4Indexer(
+            (kv_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (gate_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (kv_norm): DeepseekV4RMSNorm((128,), eps=1e-06)
+            (q_b_proj): Linear(in_features=1536, out_features=8192, bias=False)
+            (rotary_emb): DeepseekV4RotaryEmbedding()
+            (scorer): DeepseekV4IndexerScorer(
+              (weights_proj): Linear(in_features=7168, out_features=64, bias=False)
+            )
+          )
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (41): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4HCACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (42): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4CSACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+          (indexer): DeepseekV4Indexer(
+            (kv_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (gate_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (kv_norm): DeepseekV4RMSNorm((128,), eps=1e-06)
+            (q_b_proj): Linear(in_features=1536, out_features=8192, bias=False)
+            (rotary_emb): DeepseekV4RotaryEmbedding()
+            (scorer): DeepseekV4IndexerScorer(
+              (weights_proj): Linear(in_features=7168, out_features=64, bias=False)
+            )
+          )
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (43): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4HCACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (44): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4CSACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+          (indexer): DeepseekV4Indexer(
+            (kv_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (gate_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (kv_norm): DeepseekV4RMSNorm((128,), eps=1e-06)
+            (q_b_proj): Linear(in_features=1536, out_features=8192, bias=False)
+            (rotary_emb): DeepseekV4RotaryEmbedding()
+            (scorer): DeepseekV4IndexerScorer(
+              (weights_proj): Linear(in_features=7168, out_features=64, bias=False)
+            )
+          )
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (45): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4HCACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (46): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4CSACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+          (indexer): DeepseekV4Indexer(
+            (kv_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (gate_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (kv_norm): DeepseekV4RMSNorm((128,), eps=1e-06)
+            (q_b_proj): Linear(in_features=1536, out_features=8192, bias=False)
+            (rotary_emb): DeepseekV4RotaryEmbedding()
+            (scorer): DeepseekV4IndexerScorer(
+              (weights_proj): Linear(in_features=7168, out_features=64, bias=False)
+            )
+          )
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (47): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4HCACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (48): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4CSACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+          (indexer): DeepseekV4Indexer(
+            (kv_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (gate_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (kv_norm): DeepseekV4RMSNorm((128,), eps=1e-06)
+            (q_b_proj): Linear(in_features=1536, out_features=8192, bias=False)
+            (rotary_emb): DeepseekV4RotaryEmbedding()
+            (scorer): DeepseekV4IndexerScorer(
+              (weights_proj): Linear(in_features=7168, out_features=64, bias=False)
+            )
+          )
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (49): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4HCACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (50): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4CSACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+          (indexer): DeepseekV4Indexer(
+            (kv_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (gate_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (kv_norm): DeepseekV4RMSNorm((128,), eps=1e-06)
+            (q_b_proj): Linear(in_features=1536, out_features=8192, bias=False)
+            (rotary_emb): DeepseekV4RotaryEmbedding()
+            (scorer): DeepseekV4IndexerScorer(
+              (weights_proj): Linear(in_features=7168, out_features=64, bias=False)
+            )
+          )
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (51): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4HCACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (52): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4CSACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+          (indexer): DeepseekV4Indexer(
+            (kv_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (gate_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (kv_norm): DeepseekV4RMSNorm((128,), eps=1e-06)
+            (q_b_proj): Linear(in_features=1536, out_features=8192, bias=False)
+            (rotary_emb): DeepseekV4RotaryEmbedding()
+            (scorer): DeepseekV4IndexerScorer(
+              (weights_proj): Linear(in_features=7168, out_features=64, bias=False)
+            )
+          )
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (53): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4HCACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (54): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4CSACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+          (indexer): DeepseekV4Indexer(
+            (kv_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (gate_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (kv_norm): DeepseekV4RMSNorm((128,), eps=1e-06)
+            (q_b_proj): Linear(in_features=1536, out_features=8192, bias=False)
+            (rotary_emb): DeepseekV4RotaryEmbedding()
+            (scorer): DeepseekV4IndexerScorer(
+              (weights_proj): Linear(in_features=7168, out_features=64, bias=False)
+            )
+          )
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (55): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4HCACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (56): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4CSACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+          (indexer): DeepseekV4Indexer(
+            (kv_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (gate_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (kv_norm): DeepseekV4RMSNorm((128,), eps=1e-06)
+            (q_b_proj): Linear(in_features=1536, out_features=8192, bias=False)
+            (rotary_emb): DeepseekV4RotaryEmbedding()
+            (scorer): DeepseekV4IndexerScorer(
+              (weights_proj): Linear(in_features=7168, out_features=64, bias=False)
+            )
+          )
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (57): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4HCACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (58): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4CSACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+          (indexer): DeepseekV4Indexer(
+            (kv_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (gate_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (kv_norm): DeepseekV4RMSNorm((128,), eps=1e-06)
+            (q_b_proj): Linear(in_features=1536, out_features=8192, bias=False)
+            (rotary_emb): DeepseekV4RotaryEmbedding()
+            (scorer): DeepseekV4IndexerScorer(
+              (weights_proj): Linear(in_features=7168, out_features=64, bias=False)
+            )
+          )
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (59): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4HCACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=512, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+    (60): DeepseekV4DecoderLayer(
+      (self_attn): DeepseekV4Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_norm): DeepseekV4RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=65536, bias=False)
+        (q_b_norm): DeepseekV4UnweightedRMSNorm()
+        (kv_proj): Linear(in_features=7168, out_features=512, bias=False)
+        (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+        (o_a_proj): DeepseekV4GroupedLinear(in_features=4096, out_features=16384, bias=False)
+        (o_b_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (compressor): DeepseekV4CSACompressor(
+          (kv_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (gate_proj): Linear(in_features=7168, out_features=1024, bias=False)
+          (kv_norm): DeepseekV4RMSNorm((512,), eps=1e-06)
+          (rotary_emb): DeepseekV4RotaryEmbedding()
+          (indexer): DeepseekV4Indexer(
+            (kv_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (gate_proj): Linear(in_features=7168, out_features=256, bias=False)
+            (kv_norm): DeepseekV4RMSNorm((128,), eps=1e-06)
+            (q_b_proj): Linear(in_features=1536, out_features=8192, bias=False)
+            (rotary_emb): DeepseekV4RotaryEmbedding()
+            (scorer): DeepseekV4IndexerScorer(
+              (weights_proj): Linear(in_features=7168, out_features=64, bias=False)
+            )
+          )
+        )
+      )
+      (mlp): DeepseekV4SparseMoeBlock(
+        (gate): DeepseekV4TopKRouter(
+          (score_fn): SqrtSoftplusActivation()
+        )
+        (experts): DeepseekV4Experts(
+          (act_fn): SiLUActivation()
+        )
+        (shared_experts): DeepseekV4MLP(
+          (gate_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=3072, bias=False)
+          (down_proj): Linear(in_features=3072, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+      (attn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+      (ffn_hc): DeepseekV4HyperConnection(
+        (input_norm): DeepseekV4UnweightedRMSNorm()
+      )
+    )
+  )
+  (norm): DeepseekV4RMSNorm((7168,), eps=1e-06)
+  (rotary_emb): DeepseekV4RotaryEmbedding()
+  (hc_head): DeepseekV4HyperHead(
+    (input_norm): DeepseekV4UnweightedRMSNorm()
+  )
+)
+```
 
 # 权重统计
 

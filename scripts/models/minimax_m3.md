@@ -579,7 +579,7 @@ MiniMaxM3VLConfig {
     "use_routing_bias": true,
     "vocab_size": 200064
   },
-  "transformers_version": "5.7.0",
+  "transformers_version": "5.16.1",
   "video_token_index": 200026,
   "vision_config": {
     "_name_or_path": "",
@@ -634,7 +634,93 @@ MiniMaxM3VLConfig {
 
 # 模型结构
 
-**模型类**: `MiniMaxM3VLConfig` (当前 transformers 版本不支持实例化)
+**模型类**: `MiniMaxM3VLModel`
+
+```
+MiniMaxM3VLModel(
+  (vision_tower): MiniMaxM3VLVisionModel(
+    (embeddings): MiniMaxM3VLVisionEmbeddings(
+      (proj): Conv3d(3, 1280, kernel_size=(2, 14, 14), stride=(2, 14, 14), bias=False)
+    )
+    (pre_layrnorm): LayerNorm((1280,), eps=1e-05, elementwise_affine=True, bias=True)
+    (layers): ModuleList(
+      (0-31): 32 x MiniMaxM3VLVisionEncoderLayer(
+        (self_attn): MiniMaxM3VLVisionAttention(
+          (k_proj): Linear(in_features=1280, out_features=1280, bias=True)
+          (v_proj): Linear(in_features=1280, out_features=1280, bias=True)
+          (q_proj): Linear(in_features=1280, out_features=1280, bias=True)
+          (out_proj): Linear(in_features=1280, out_features=1280, bias=True)
+        )
+        (layer_norm1): LayerNorm((1280,), eps=1e-05, elementwise_affine=True, bias=True)
+        (mlp): MiniMaxM3VLVisionMLP(
+          (activation_fn): GELUActivation()
+          (fc1): Linear(in_features=1280, out_features=5120, bias=True)
+          (fc2): Linear(in_features=5120, out_features=1280, bias=True)
+        )
+        (layer_norm2): LayerNorm((1280,), eps=1e-05, elementwise_affine=True, bias=True)
+      )
+    )
+    (rotary_emb): MiniMaxM3VL3DRotaryEmbedding()
+  )
+  (multi_modal_projector): MiniMaxM3VLMultiModalProjector(
+    (linear_1): Linear(in_features=1280, out_features=6144, bias=True)
+    (act): GELUActivation()
+    (linear_2): Linear(in_features=6144, out_features=6144, bias=True)
+    (merge_linear_1): Linear(in_features=24576, out_features=6144, bias=True)
+    (merge_act): GELUActivation()
+    (merge_linear_2): Linear(in_features=6144, out_features=6144, bias=True)
+  )
+  (language_model): MiniMaxM3VLTextModel(
+    (embed_tokens): Embedding(200064, 6144)
+    (layers): ModuleList(
+      (0-2): 3 x MiniMaxM3VLDecoderLayer(
+        (self_attn): MiniMaxM3VLAttention(
+          (q_proj): Linear(in_features=6144, out_features=8192, bias=False)
+          (k_proj): Linear(in_features=6144, out_features=512, bias=False)
+          (v_proj): Linear(in_features=6144, out_features=512, bias=False)
+          (o_proj): Linear(in_features=8192, out_features=6144, bias=False)
+          (q_norm): MiniMaxM3VLRMSNorm((128,), eps=1e-06)
+          (k_norm): MiniMaxM3VLRMSNorm((128,), eps=1e-06)
+        )
+        (mlp): MiniMaxM3VLDenseMLP(
+          (gate_up_proj): Linear(in_features=6144, out_features=24576, bias=False)
+          (down_proj): Linear(in_features=12288, out_features=6144, bias=False)
+        )
+        (input_layernorm): MiniMaxM3VLRMSNorm((6144,), eps=1e-06)
+        (post_attention_layernorm): MiniMaxM3VLRMSNorm((6144,), eps=1e-06)
+      )
+      (3-59): 57 x MiniMaxM3VLDecoderLayer(
+        (self_attn): MiniMaxM3VLAttention(
+          (q_proj): Linear(in_features=6144, out_features=8192, bias=False)
+          (k_proj): Linear(in_features=6144, out_features=512, bias=False)
+          (v_proj): Linear(in_features=6144, out_features=512, bias=False)
+          (o_proj): Linear(in_features=8192, out_features=6144, bias=False)
+          (q_norm): MiniMaxM3VLRMSNorm((128,), eps=1e-06)
+          (k_norm): MiniMaxM3VLRMSNorm((128,), eps=1e-06)
+          (indexer): MiniMaxM3VLIndexer(
+            (q_proj): Linear(in_features=6144, out_features=512, bias=False)
+            (k_proj): Linear(in_features=6144, out_features=128, bias=False)
+            (q_norm): MiniMaxM3VLRMSNorm((128,), eps=1e-06)
+            (k_norm): MiniMaxM3VLRMSNorm((128,), eps=1e-06)
+          )
+        )
+        (mlp): MiniMaxM3VLSparseMoeBlock(
+          (gate): MiniMaxM3VLTopKRouter()
+          (experts): MiniMaxM3VLExperts()
+          (shared_experts): MiniMaxM3VLDenseMLP(
+            (gate_up_proj): Linear(in_features=6144, out_features=6144, bias=False)
+            (down_proj): Linear(in_features=3072, out_features=6144, bias=False)
+          )
+        )
+        (input_layernorm): MiniMaxM3VLRMSNorm((6144,), eps=1e-06)
+        (post_attention_layernorm): MiniMaxM3VLRMSNorm((6144,), eps=1e-06)
+      )
+    )
+    (norm): MiniMaxM3VLRMSNorm((6144,), eps=1e-06)
+    (rotary_emb): MiniMaxM3VLRotaryEmbedding()
+  )
+)
+```
 
 # 权重统计
 

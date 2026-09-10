@@ -214,7 +214,7 @@ Qwen3_5Config {
     "vocab_size": 248320
   },
   "tie_word_embeddings": true,
-  "transformers_version": "5.7.0",
+  "transformers_version": "5.16.1",
   "video_token_id": 248057,
   "vision_config": {
     "deepstack_visual_indexes": [],
@@ -254,8 +254,8 @@ Qwen3_5Model(
     (rotary_pos_emb): Qwen3_5VisionRotaryEmbedding()
     (blocks): ModuleList(
       (0-23): 24 x Qwen3_5VisionBlock(
-        (norm1): LayerNorm((1024,), eps=1e-06, elementwise_affine=True)
-        (norm2): LayerNorm((1024,), eps=1e-06, elementwise_affine=True)
+        (norm1): LayerNorm((1024,), eps=1e-06, elementwise_affine=True, bias=True)
+        (norm2): LayerNorm((1024,), eps=1e-06, elementwise_affine=True, bias=True)
         (attn): Qwen3_5VisionAttention(
           (qkv): Linear(in_features=1024, out_features=3072, bias=True)
           (proj): Linear(in_features=1024, out_features=1024, bias=True)
@@ -268,7 +268,7 @@ Qwen3_5Model(
       )
     )
     (merger): Qwen3_5VisionPatchMerger(
-      (norm): LayerNorm((1024,), eps=1e-06, elementwise_affine=True)
+      (norm): LayerNorm((1024,), eps=1e-06, elementwise_affine=True, bias=True)
       (linear_fc1): Linear(in_features=4096, out_features=4096, bias=True)
       (act_fn): GELU(approximate='none')
       (linear_fc2): Linear(in_features=4096, out_features=2560, bias=True)
@@ -279,7 +279,6 @@ Qwen3_5Model(
     (layers): ModuleList(
       (0-2): 3 x Qwen3_5DecoderLayer(
         (linear_attn): Qwen3_5GatedDeltaNet(
-          (act): SiLUActivation()
           (conv1d): Conv1d(8192, 8192, kernel_size=(4,), stride=(1,), padding=(3,), groups=8192, bias=False)
           (norm): Qwen3_5RMSNormGated()
           (out_proj): Linear(in_features=4096, out_features=2560, bias=False)
@@ -317,7 +316,6 @@ Qwen3_5Model(
       )
       (4-6): 3 x Qwen3_5DecoderLayer(
         (linear_attn): Qwen3_5GatedDeltaNet(
-          (act): SiLUActivation()
           (conv1d): Conv1d(8192, 8192, kernel_size=(4,), stride=(1,), padding=(3,), groups=8192, bias=False)
           (norm): Qwen3_5RMSNormGated()
           (out_proj): Linear(in_features=4096, out_features=2560, bias=False)
@@ -355,7 +353,6 @@ Qwen3_5Model(
       )
       (8-10): 3 x Qwen3_5DecoderLayer(
         (linear_attn): Qwen3_5GatedDeltaNet(
-          (act): SiLUActivation()
           (conv1d): Conv1d(8192, 8192, kernel_size=(4,), stride=(1,), padding=(3,), groups=8192, bias=False)
           (norm): Qwen3_5RMSNormGated()
           (out_proj): Linear(in_features=4096, out_features=2560, bias=False)
@@ -393,7 +390,6 @@ Qwen3_5Model(
       )
       (12-14): 3 x Qwen3_5DecoderLayer(
         (linear_attn): Qwen3_5GatedDeltaNet(
-          (act): SiLUActivation()
           (conv1d): Conv1d(8192, 8192, kernel_size=(4,), stride=(1,), padding=(3,), groups=8192, bias=False)
           (norm): Qwen3_5RMSNormGated()
           (out_proj): Linear(in_features=4096, out_features=2560, bias=False)
@@ -431,7 +427,6 @@ Qwen3_5Model(
       )
       (16-18): 3 x Qwen3_5DecoderLayer(
         (linear_attn): Qwen3_5GatedDeltaNet(
-          (act): SiLUActivation()
           (conv1d): Conv1d(8192, 8192, kernel_size=(4,), stride=(1,), padding=(3,), groups=8192, bias=False)
           (norm): Qwen3_5RMSNormGated()
           (out_proj): Linear(in_features=4096, out_features=2560, bias=False)
@@ -469,7 +464,6 @@ Qwen3_5Model(
       )
       (20-22): 3 x Qwen3_5DecoderLayer(
         (linear_attn): Qwen3_5GatedDeltaNet(
-          (act): SiLUActivation()
           (conv1d): Conv1d(8192, 8192, kernel_size=(4,), stride=(1,), padding=(3,), groups=8192, bias=False)
           (norm): Qwen3_5RMSNormGated()
           (out_proj): Linear(in_features=4096, out_features=2560, bias=False)
@@ -507,7 +501,6 @@ Qwen3_5Model(
       )
       (24-26): 3 x Qwen3_5DecoderLayer(
         (linear_attn): Qwen3_5GatedDeltaNet(
-          (act): SiLUActivation()
           (conv1d): Conv1d(8192, 8192, kernel_size=(4,), stride=(1,), padding=(3,), groups=8192, bias=False)
           (norm): Qwen3_5RMSNormGated()
           (out_proj): Linear(in_features=4096, out_features=2560, bias=False)
@@ -545,7 +538,6 @@ Qwen3_5Model(
       )
       (28-30): 3 x Qwen3_5DecoderLayer(
         (linear_attn): Qwen3_5GatedDeltaNet(
-          (act): SiLUActivation()
           (conv1d): Conv1d(8192, 8192, kernel_size=(4,), stride=(1,), padding=(3,), groups=8192, bias=False)
           (norm): Qwen3_5RMSNormGated()
           (out_proj): Linear(in_features=4096, out_features=2560, bias=False)

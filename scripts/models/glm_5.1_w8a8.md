@@ -98,6 +98,7 @@ GlmMoeDsaConfig {
   ],
   "ep_size": 1,
   "first_k_dense_replace": 3,
+  "head_dim": 64,
   "hidden_act": "silu",
   "hidden_size": 6144,
   "index_head_dim": 128,
@@ -187,7 +188,88 @@ GlmMoeDsaConfig {
   "initializer_range": 0.02,
   "intermediate_size": 12288,
   "kv_lora_rank": 512,
+  "layer_types": [
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention"
+  ],
   "max_position_embeddings": 202752,
+  "mlp_bias": false,
   "mlp_layer_types": [
     "dense",
     "dense",
@@ -297,7 +379,7 @@ GlmMoeDsaConfig {
   "tie_word_embeddings": false,
   "topk_group": 1,
   "topk_method": "noaux_tc",
-  "transformers_version": "5.7.0",
+  "transformers_version": "5.16.1",
   "use_cache": true,
   "v_head_dim": 256,
   "vocab_size": 154880
@@ -327,7 +409,7 @@ GlmMoeDsaModel(
         (indexer): GlmMoeDsaIndexer(
           (wq_b): Linear(in_features=2048, out_features=4096, bias=False)
           (wk): Linear(in_features=6144, out_features=128, bias=False)
-          (k_norm): LayerNorm((128,), eps=1e-06, elementwise_affine=True)
+          (k_norm): LayerNorm((128,), eps=1e-06, elementwise_affine=True, bias=True)
           (weights_proj): Linear(in_features=6144, out_features=32, bias=False)
         )
       )
@@ -352,12 +434,12 @@ GlmMoeDsaModel(
         (indexer): GlmMoeDsaIndexer(
           (wq_b): Linear(in_features=2048, out_features=4096, bias=False)
           (wk): Linear(in_features=6144, out_features=128, bias=False)
-          (k_norm): LayerNorm((128,), eps=1e-06, elementwise_affine=True)
+          (k_norm): LayerNorm((128,), eps=1e-06, elementwise_affine=True, bias=True)
           (weights_proj): Linear(in_features=6144, out_features=32, bias=False)
         )
       )
       (mlp): GlmMoeDsaMoE(
-        (experts): GlmMoeDsaNaiveMoe(
+        (experts): GlmMoeDsaExperts(
           (act_fn): SiLUActivation()
         )
         (gate): GlmMoeDsaTopkRouter()

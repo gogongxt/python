@@ -12,6 +12,7 @@ models=(
   "/nfs/ofs-luban-data/model/deepseek-ai/DeepSeek-V4-Flash-0731"
   "/nfs/ofs-luban-data/model/deepseek-ai/DeepSeek-V4-Pro-0813"
   "/nfs/ofs-llab-cold/model/deepseek-ai/DeepSeek-OCR"
+  "/nfs/ofs-luban-data/model/deepseek-ai/DeepSeek-V4.1-Flash"
 
   "/nfs/ofs-llm-ssd/models/opensource/GLM-4.5-FP8"
   "/nfs/ofs-llm-ssd/models/opensource/GLM-4.5V"
@@ -21,6 +22,10 @@ models=(
   "/nfs/ofs-llm-ssd/models/opensource/GLM-5.1-w8a8"
   "/nfs/ofs-luban-data/model/ZhipuAI/GLM-5.2"
   "/nfs/ofs-luban-data/model/ZhipuAI/GLM-5.2-FP8"
+  "/nfs/ofs-luban-data/model/ZhipuAI/GLM-5.3"
+  "/nfs/ofs-luban-data/model/ZhipuAI/GLM-5.3-Flash"
+  "/nfs/ofs-luban-data/model/zai-org/GLM-5.3-W8A8C8"
+  "/nfs/ofs-luban-data/model/zai-org/GLM-5.3-W4A8C8"
 
   "/nfs/ofs-llm-ssd/models/opensource/QwQ-32B"
   "/nfs/ofs-llm-ssd/models/opensource/Qwen2-0.5B-Instruct"

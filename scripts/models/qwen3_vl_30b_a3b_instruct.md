@@ -140,7 +140,7 @@ Qwen3VLMoeConfig {
     "vocab_size": 151936
   },
   "tie_word_embeddings": false,
-  "transformers_version": "5.7.0",
+  "transformers_version": "5.16.1",
   "video_token_id": 151656,
   "vision_config": {
     "deepstack_visual_indexes": [
@@ -184,8 +184,8 @@ Qwen3VLMoeModel(
     (rotary_pos_emb): Qwen3VLMoeVisionRotaryEmbedding()
     (blocks): ModuleList(
       (0-26): 27 x Qwen3VLMoeVisionBlock(
-        (norm1): LayerNorm((1152,), eps=1e-06, elementwise_affine=True)
-        (norm2): LayerNorm((1152,), eps=1e-06, elementwise_affine=True)
+        (norm1): LayerNorm((1152,), eps=1e-06, elementwise_affine=True, bias=True)
+        (norm2): LayerNorm((1152,), eps=1e-06, elementwise_affine=True, bias=True)
         (attn): Qwen3VLMoeVisionAttention(
           (qkv): Linear(in_features=1152, out_features=3456, bias=True)
           (proj): Linear(in_features=1152, out_features=1152, bias=True)
@@ -198,14 +198,14 @@ Qwen3VLMoeModel(
       )
     )
     (merger): Qwen3VLMoeVisionPatchMerger(
-      (norm): LayerNorm((1152,), eps=1e-06, elementwise_affine=True)
+      (norm): LayerNorm((1152,), eps=1e-06, elementwise_affine=True, bias=True)
       (linear_fc1): Linear(in_features=4608, out_features=4608, bias=True)
       (act_fn): GELU(approximate='none')
       (linear_fc2): Linear(in_features=4608, out_features=2048, bias=True)
     )
     (deepstack_merger_list): ModuleList(
       (0-2): 3 x Qwen3VLMoeVisionPatchMerger(
-        (norm): LayerNorm((4608,), eps=1e-06, elementwise_affine=True)
+        (norm): LayerNorm((4608,), eps=1e-06, elementwise_affine=True, bias=True)
         (linear_fc1): Linear(in_features=4608, out_features=4608, bias=True)
         (act_fn): GELU(approximate='none')
         (linear_fc2): Linear(in_features=4608, out_features=2048, bias=True)

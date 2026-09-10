@@ -194,7 +194,7 @@ KimiLinearConfig {
   "routed_scaling_factor": 2.446,
   "tie_word_embeddings": false,
   "topk_group": 1,
-  "transformers_version": "5.7.0",
+  "transformers_version": "5.16.1",
   "use_cache": true,
   "use_grouped_topk": true,
   "v_head_dim": 128,

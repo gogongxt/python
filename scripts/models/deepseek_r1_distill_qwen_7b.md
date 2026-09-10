@@ -109,7 +109,7 @@ Qwen2Config {
   },
   "sliding_window": null,
   "tie_word_embeddings": false,
-  "transformers_version": "5.7.0",
+  "transformers_version": "5.16.1",
   "use_cache": true,
   "use_mrope": false,
   "use_sliding_window": false,

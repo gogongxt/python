@@ -82,15 +82,286 @@
 
 <details><summary>Transformers 配置</summary>
 
-**错误**: Transformers 解析配置失败 - `The checkpoint you are trying to load has model type `deepseek_v32` but Transformers does not recognize this architecture. This could be because of an issue with the checkpoint, or because your version of Transformers is out of date.
+- **模型类型**: `DeepseekV32Config`
+- **数据类型**: `torch.bfloat16`
+- **隐藏层大小**: 7168
+- **层数**: 61
+- **注意力头数**: 128
+- **词表大小**: 129280
+- **中间层大小**: 18432
 
-You can update Transformers with the command `pip install --upgrade transformers`. If this does not work, and the checkpoint is very new, then there may not be a release version that supports this model yet. In this case, you can get the most up-to-date code by installing Transformers from source with the command `pip install git+https://github.com/huggingface/transformers.git``
+```
+DeepseekV32Config {
+  "architectures": [
+    "DeepseekV32ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 0,
+  "dtype": "bfloat16",
+  "eos_token_id": 1,
+  "ep_size": 1,
+  "first_k_dense_replace": 3,
+  "head_dim": 64,
+  "hidden_act": "silu",
+  "hidden_size": 7168,
+  "index_head_dim": 128,
+  "index_n_heads": 64,
+  "index_topk": 2048,
+  "initializer_range": 0.02,
+  "intermediate_size": 18432,
+  "kv_lora_rank": 512,
+  "layer_types": [
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention",
+    "deepseek_sparse_attention"
+  ],
+  "max_position_embeddings": 163840,
+  "mlp_bias": false,
+  "mlp_layer_types": [
+    "dense",
+    "dense",
+    "dense",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse",
+    "sparse"
+  ],
+  "model_type": "deepseek_v32",
+  "moe_intermediate_size": 2048,
+  "moe_layer_freq": 1,
+  "n_group": 8,
+  "n_routed_experts": 256,
+  "n_shared_experts": 1,
+  "norm_topk_prob": true,
+  "num_attention_heads": 128,
+  "num_experts_per_tok": 8,
+  "num_hidden_layers": 61,
+  "num_key_value_heads": 128,
+  "num_nextn_predict_layers": 1,
+  "pad_token_id": null,
+  "q_lora_rank": 1536,
+  "qk_head_dim": 192,
+  "qk_nope_head_dim": 128,
+  "qk_rope_head_dim": 64,
+  "quantization_config": {
+    "activation_scheme": "dynamic",
+    "fmt": "e4m3",
+    "quant_method": "fp8",
+    "scale_fmt": "ue8m0",
+    "weight_block_size": [
+      128,
+      128
+    ]
+  },
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "beta_fast": 32,
+    "beta_slow": 1,
+    "factor": 40,
+    "mscale": 1.0,
+    "mscale_all_dim": 1.0,
+    "original_max_position_embeddings": 4096,
+    "rope_theta": 10000,
+    "rope_type": "yarn",
+    "type": "yarn"
+  },
+  "routed_scaling_factor": 2.5,
+  "scoring_func": "sigmoid",
+  "tie_word_embeddings": false,
+  "topk_group": 4,
+  "topk_method": "noaux_tc",
+  "transformers_version": "5.16.1",
+  "use_cache": true,
+  "v_head_dim": 128,
+  "vocab_size": 129280
+}
+
+```
 
 </details>
 
 # 模型结构
 
-**错误**: 解析模型结构失败
+**模型类**: `DeepseekV32Model`
+
+```
+DeepseekV32Model(
+  (embed_tokens): Embedding(129280, 7168)
+  (layers): ModuleList(
+    (0-2): 3 x DeepseekV32DecoderLayer(
+      (self_attn): DeepseekV32Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_layernorm): DeepseekV32RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=24576, bias=False)
+        (kv_a_proj_with_mqa): Linear(in_features=7168, out_features=576, bias=False)
+        (kv_a_layernorm): DeepseekV32RMSNorm((512,), eps=1e-06)
+        (kv_b_proj): Linear(in_features=512, out_features=32768, bias=False)
+        (o_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (indexer): DeepseekV32Indexer(
+          (wq_b): Linear(in_features=1536, out_features=8192, bias=False)
+          (wk): Linear(in_features=7168, out_features=128, bias=False)
+          (k_norm): LayerNorm((128,), eps=1e-06, elementwise_affine=True, bias=True)
+          (weights_proj): Linear(in_features=7168, out_features=64, bias=False)
+        )
+      )
+      (mlp): DeepseekV32MLP(
+        (gate_proj): Linear(in_features=7168, out_features=18432, bias=False)
+        (up_proj): Linear(in_features=7168, out_features=18432, bias=False)
+        (down_proj): Linear(in_features=18432, out_features=7168, bias=False)
+        (act_fn): SiLUActivation()
+      )
+      (input_layernorm): DeepseekV32RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV32RMSNorm((7168,), eps=1e-06)
+    )
+    (3-60): 58 x DeepseekV32DecoderLayer(
+      (self_attn): DeepseekV32Attention(
+        (q_a_proj): Linear(in_features=7168, out_features=1536, bias=False)
+        (q_a_layernorm): DeepseekV32RMSNorm((1536,), eps=1e-06)
+        (q_b_proj): Linear(in_features=1536, out_features=24576, bias=False)
+        (kv_a_proj_with_mqa): Linear(in_features=7168, out_features=576, bias=False)
+        (kv_a_layernorm): DeepseekV32RMSNorm((512,), eps=1e-06)
+        (kv_b_proj): Linear(in_features=512, out_features=32768, bias=False)
+        (o_proj): Linear(in_features=16384, out_features=7168, bias=False)
+        (indexer): DeepseekV32Indexer(
+          (wq_b): Linear(in_features=1536, out_features=8192, bias=False)
+          (wk): Linear(in_features=7168, out_features=128, bias=False)
+          (k_norm): LayerNorm((128,), eps=1e-06, elementwise_affine=True, bias=True)
+          (weights_proj): Linear(in_features=7168, out_features=64, bias=False)
+        )
+      )
+      (mlp): DeepseekV32MoE(
+        (experts): DeepseekV32Experts(
+          (act_fn): SiLUActivation()
+        )
+        (gate): DeepseekV32TopkRouter()
+        (shared_experts): DeepseekV32MLP(
+          (gate_proj): Linear(in_features=7168, out_features=2048, bias=False)
+          (up_proj): Linear(in_features=7168, out_features=2048, bias=False)
+          (down_proj): Linear(in_features=2048, out_features=7168, bias=False)
+          (act_fn): SiLUActivation()
+        )
+      )
+      (input_layernorm): DeepseekV32RMSNorm((7168,), eps=1e-06)
+      (post_attention_layernorm): DeepseekV32RMSNorm((7168,), eps=1e-06)
+    )
+  )
+  (norm): DeepseekV32RMSNorm((7168,), eps=1e-06)
+  (rotary_emb): DeepseekV32RotaryEmbedding()
+)
+```
 
 # 权重统计
 

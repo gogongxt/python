@@ -256,7 +256,7 @@ MiniMaxM2Config {
   "shared_intermediate_size": 0,
   "sliding_window": null,
   "tie_word_embeddings": false,
-  "transformers_version": "5.7.0",
+  "transformers_version": "5.16.1",
   "use_cache": true,
   "use_mtp": true,
   "use_qk_norm": true,
